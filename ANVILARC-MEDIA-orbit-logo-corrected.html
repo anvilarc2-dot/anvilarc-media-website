@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANVILARC MEDIA — Web Development, AI Agents, Automation &amp; SEO</title>
+<meta name="description" content="ANVILARC MEDIA designs and builds websites, AI agents, automation and search visibility for growing businesses.">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ANVILARC MEDIA — design tokens
+   Midnight Black #080808 / Secondary #111111
+   Deep Olive #4F5D2A / Primary Olive #7A8C3E / Light Olive #A9B96B
+   Primary Gold #D6A84F / Light Gold #E7C77C / White #FFFFFF
+   ============================================================ */
+:root{
+  --bk:#080808; --bk2:#111111; --bk3:#161616;
+  --ol1:#4F5D2A; --ol2:#7A8C3E; --ol3:#A9B96B;
+  --gd1:#D6A84F; --gd2:#E7C77C;
+  --tx:#EDEDE8; --mut:#9C9C93; --w:#fff;
+  --ln:#1D1D1D; --ln2:#2B2B2B;
+  --max:1200px; --r:14px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bk);color:var(--tx);font:400 16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+h1{font-size:clamp(2.45rem,6.4vw,4.9rem)}
+h2{font-size:clamp(1.85rem,3.8vw,2.9rem)}
+h3{font-size:clamp(1.15rem,1.7vw,1.45rem);letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sec{padding:clamp(52px,7.5vw,100px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gd1);font-weight:600;margin-bottom:18px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gd1);opacity:.7}
+.lead{font-size:clamp(1rem,1.3vw,1.14rem);color:#C9C9C0;max-width:62ch;line-height:1.72}
+.mut{color:var(--mut)}
+.hr{height:1px;background:var(--ln);border:0;margin:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gd1);color:#080808;padding:12px 18px;z-index:200;font-weight:600}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--gd2);outline-offset:3px;border-radius:4px}
+
+/* ---------- ambient background ---------- */
+.amb{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.amb .a{width:58vw;height:58vw;left:-20vw;top:-16vw;background:radial-gradient(circle,rgba(122,140,62,.40),transparent 68%);animation:dr1 26s ease-in-out infinite alternate}
+.amb .b{width:46vw;height:46vw;right:-16vw;top:8vh;background:radial-gradient(circle,rgba(214,168,79,.20),transparent 70%);animation:dr2 32s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate3d(6vw,5vh,0) scale(1.12)}}
+@keyframes dr2{to{transform:translate3d(-5vw,-4vh,0) scale(1.08)}}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:70;background:rgba(8,8,8,.78);backdrop-filter:saturate(140%) blur(16px);-webkit-backdrop-filter:saturate(140%) blur(16px);border-bottom:1px solid var(--ln);transition:background .3s,border-color .3s}
+.hd-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:74px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+.brand svg{width:36px;height:36px}
+.brand-logo{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:12px}
+.brand{gap:11px}
+.brand-t{font-family:"Space Grotesk",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.2em;color:#fff;line-height:1.1}
+.brand-s{font-family:Inter,sans-serif;display:block;font-size:8.5px;letter-spacing:.34em;color:var(--gd1);margin-top:3px;font-weight:500}
+.brand-t{font-family:"Space Grotesk",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.2em;color:#fff;line-height:1.1;display:block}
+.brand-s{display:block;font-size:8.5px;letter-spacing:.34em;color:var(--gd1);margin-top:3px;font-weight:500}
+.nav{margin-left:auto;display:flex;align-items:center;gap:2px;list-style:none;padding:0}
+.nav li{position:relative}
+.nv{position:relative;display:block;padding:10px 13px;color:#C6C6BD;text-decoration:none;font-size:14px;letter-spacing:.005em;transition:color .22s}
+.nv:after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1px;background:linear-gradient(90deg,var(--ol3),var(--gd1));transform:scaleX(0);transform-origin:left;transition:transform .34s var(--ease)}
+.nv:hover{color:#fff}
+.nv:hover:after,.nv.on:after{transform:scaleX(1)}
+.nv.on{color:#fff}
+.dd{position:absolute;top:100%;left:0;min-width:262px;padding:8px;background:#0E0E0E;border:1px solid var(--ln2);border-radius:12px;box-shadow:0 26px 60px -22px rgba(0,0,0,.95);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .24s var(--ease),visibility .18s}
+.nav li:hover .dd,.nav li:focus-within .dd{opacity:1;visibility:visible;transform:translateY(0)}
+.dd a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:13.5px;color:#C9C9C0;transition:background .2s,color .2s}
+.dd a:hover{background:#151515;color:var(--gd2)}
+.dd small{display:block;font-size:11.5px;color:#7C7C74;margin-top:2px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln2);border-radius:10px;background:transparent;color:var(--tx);cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:1px;background:currentColor;position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0;width:18px;height:1px;background:currentColor}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.drw{position:fixed;inset:0;z-index:95;background:rgba(8,8,8,.97);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .5s var(--ease);overflow:auto;padding:92px 24px 48px;visibility:hidden}
+.drw.open{transform:translateY(0);visibility:visible}
+.drw a{display:block;padding:14px 0;font-family:"Space Grotesk",sans-serif;font-size:20px;text-decoration:none;border-bottom:1px solid var(--ln);color:#DEDED6}
+.drw a:hover{color:var(--gd2)}
+.drw .sub{padding-left:14px;font-size:15px;border-bottom:1px dashed #1A1A1A}
+.drw-close{position:absolute;top:22px;right:24px;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln2);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate;cursor:pointer;border:1px solid transparent;font-family:Inter,sans-serif;transition:transform .25s var(--ease),box-shadow .3s,color .25s,border-color .25s,background .25s}
+.btn.sm{padding:11px 20px;font-size:13px}
+.btn-p{background:linear-gradient(120deg,var(--ol2),var(--ol1));color:#fff}
+.btn-p:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,var(--gd1),var(--gd2));transform:translateX(-101%);transition:transform .4s var(--ease)}
+.btn-p:hover:before{transform:translateX(0)}
+.btn-p:hover{color:#0A0A0A;box-shadow:0 14px 34px -16px rgba(214,168,79,.7)}
+.btn-g{border-color:var(--ln2);color:var(--tx)}
+.btn-g:hover{border-color:var(--gd1);color:var(--gd2);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(76px,11vw,146px) 0 clamp(58px,8vw,100px);overflow:hidden}
+.hero h1{letter-spacing:-.038em;max-width:16ch}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hwi{display:inline-block;transform:translateY(108%);animation:rise .92s var(--ease) forwards;animation-delay:calc(var(--i) * 68ms + 160ms)}
+@keyframes rise{to{transform:translateY(0)}}
+.hero .lead{margin-top:26px;opacity:0;animation:fadeUp .8s var(--ease) .75s forwards}
+.hero .hcta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s var(--ease) .9s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
+.hero-card{background:linear-gradient(180deg,#101010,#0A0A0A);border:1px solid var(--ln);border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gd1),transparent);opacity:.75}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.kpi div{border-top:1px solid var(--ln);padding-top:14px}
+.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;color:var(--gd2);letter-spacing:-.02em}
+.kpi span{font-size:12.5px;color:var(--mut)}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:linear-gradient(180deg,#0E0E0E,#090909);border:1px solid var(--ln);border-radius:var(--r);padding:26px;transition:border-color .38s,transform .5s var(--ease)}
+.card:hover{border-color:#343434;transform:translateY(-3px)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.svc{overflow:hidden;display:block;text-decoration:none}
+.svc:before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gd1),transparent 70%);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.svc:hover:before{transform:scaleX(1)}
+.svc .num{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.22em;color:var(--ol3);margin-bottom:18px;display:block}
+.svc h3{margin-bottom:10px}
+.svc p{font-size:14.5px;color:#A9A9A0;line-height:1.68}
+.svc .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:600;color:var(--gd1)}
+.svc .go span{transition:transform .32s var(--ease)}
+.svc:hover .go span{transform:translateX(4px)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .82s var(--ease),transform .82s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- process timeline ---------- */
+.proc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.proc:before{content:"";position:absolute;top:19px;left:5%;right:5%;height:1px;background:var(--ln2)}
+.proc-fill{position:absolute;top:19px;left:5%;height:1px;width:0;background:linear-gradient(90deg,var(--ol3),var(--gd1));transition:width 1.5s var(--ease)}
+.proc-fill.in{width:90%}
+.step{position:relative;padding-top:46px}
+.step .dot{position:absolute;top:6px;left:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--ln2);background:#0B0B0B;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:11px;color:var(--gd1)}
+.step h3{font-size:16px;margin-bottom:8px}
+.step p{font-size:14px;color:#A2A299;line-height:1.66}
+
+/* ---------- portfolio ---------- */
+.pj{display:block;text-decoration:none;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#0B0B0B;transition:border-color .38s,transform .5s var(--ease)}
+.pj:hover{border-color:#3A3A3A;transform:translateY(-4px)}
+.pj-thumb{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 120% at 20% 0%,rgba(122,140,62,.28),transparent 60%),radial-gradient(100% 100% at 90% 100%,rgba(214,168,79,.16),transparent 60%),#0E0E0E;overflow:hidden}
+.pj-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,8,8,.92));opacity:.85;transition:opacity .4s}
+.pj:hover .pj-thumb:after{opacity:1}
+.pj-ov{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:2;transform:translateY(8px);opacity:.86;transition:transform .45s var(--ease),opacity .4s}
+.pj:hover .pj-ov{transform:translateY(0);opacity:1}
+.pj-ov b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;color:#fff;letter-spacing:-.02em}
+.pj-ov span{font-size:12.5px;color:var(--gd1)}
+.pj-body{padding:18px 20px 22px}
+.pj-body p{font-size:13.8px;color:#9E9E95;line-height:1.66}
+.demo{display:inline-flex;align-items:center;gap:6px;position:absolute;top:14px;left:14px;z-index:3;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#0A0A0A;background:linear-gradient(120deg,var(--gd1),var(--gd2));padding:6px 10px;border-radius:999px}
+
+/* ---------- chips / badges ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;padding:7px 13px;border:1px solid var(--ln2);border-radius:999px;font-size:12.5px;color:#B4B4AB;text-decoration:none;background:#0C0C0C;transition:border-color .25s,color .25s,background .25s}
+.chip:hover{border-color:var(--gd1);color:var(--gd2)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ol3);border:1px solid #232323;border-radius:999px;padding:5px 11px}
+
+/* ---------- lists ---------- */
+.ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ul li{position:relative;padding-left:26px;font-size:14.8px;color:#B6B6AD;line-height:1.62}
+.ul li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--ol3),var(--ol2));transform:rotate(45deg)}
+.num-list{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.num-list li{display:grid;grid-template-columns:38px 1fr;gap:16px}
+.num-list i{font-style:normal;font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--gd1);letter-spacing:.16em;padding-top:4px}
+
+/* ---------- forms ---------- */
+.fm{display:grid;gap:16px}
+.fm .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:12.5px;letter-spacing:.06em;color:#A5A59C;margin-bottom:8px}
+input,select,textarea{width:100%;padding:13px 15px;background:#0C0C0C;border:1px solid var(--ln2);border-radius:10px;color:var(--tx);font:400 14.5px Inter,sans-serif;transition:border-color .25s,background .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ol3);background:#0F0F0F}
+textarea{min-height:130px;resize:vertical}
+.note{border:1px solid var(--ln2);border-left:2px solid var(--gd1);border-radius:10px;padding:14px 16px;font-size:13.6px;color:#B9B9B0;background:#0C0C0C}
+.err{color:#E2A08A;font-size:12.8px;margin-top:6px}
+
+/* ---------- faq ---------- */
+details{border-bottom:1px solid var(--ln)}
+details summary{cursor:pointer;list-style:none;padding:20px 0;font-family:"Space Grotesk",sans-serif;font-size:16px;color:#E4E4DC;display:flex;justify-content:space-between;gap:20px;transition:color .22s}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--gd2)}
+details summary:after{content:"+";color:var(--gd1);font-size:18px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 0 22px;font-size:14.6px;color:#A2A299;line-height:1.72;max-width:80ch}
+
+/* ---------- article ---------- */
+.art{max-width:760px}
+.art h2{margin:44px 0 14px;font-size:clamp(1.4rem,2.4vw,1.85rem)}
+.art p{margin-bottom:18px;font-size:16.2px;color:#BCBCB3;line-height:1.82}
+.art .meta{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mut);margin:22px 0 8px}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:1px solid var(--ln)}
+
+/* ---------- band CTA ---------- */
+.band{position:relative;border:1px solid var(--ln);border-radius:20px;padding:clamp(34px,5vw,64px);background:radial-gradient(90% 140% at 12% 0%,rgba(122,140,62,.24),transparent 62%),linear-gradient(180deg,#0E0E0E,#090909);overflow:hidden}
+.band h2{max-width:22ch}
+
+/* ---------- footer ---------- */
+.ft{border-top:1px solid var(--ln);margin-top:20px;padding:56px 0 34px;background:#060606}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px}
+.ft h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gd1);margin-bottom:16px;font-family:Inter,sans-serif;font-weight:600}
+.ft a{display:block;padding:5px 0;font-size:13.8px;color:#9B9B92;text-decoration:none;transition:color .2s,transform .25s var(--ease)}
+.ft a:hover{color:var(--gd2);transform:translateX(3px)}
+.ft-bot{margin-top:44px;padding-top:22px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#6E6E66}
+
+/* ---------- floating enquiry ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:linear-gradient(120deg,var(--ol2),var(--ol1));color:#fff;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 16px 40px -18px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.08);transition:transform .3s var(--ease),box-shadow .3s}
+.fab:hover{transform:translateY(-2px);box-shadow:0 20px 46px -18px rgba(122,140,62,.75)}
+
+/* ---------- breadcrumbs ---------- */
+.crumbs{display:flex;gap:10px;font-size:12.5px;color:#7E7E76;margin-bottom:22px;flex-wrap:wrap}
+.crumbs a{text-decoration:none;color:#9A9A91;transition:color .2s}
+.crumbs a:hover{color:var(--gd2)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .nav{display:none}
+  .burger{display:inline-flex}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .g4,.g3{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr;gap:26px}
+  .proc:before,.proc-fill{display:none}
+  .step{padding-top:0;padding-left:42px}
+  .step .dot{left:0;top:2px}
+}
+@media(max-width:660px){
+  .g4,.g3,.g2,.kpi{grid-template-columns:1fr}
+  .fm .row{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .amb i{opacity:.34}
+  .rv{transform:translateY(12px)}
+  #fx{display:none}
+  .fab{right:16px;bottom:16px;padding:11px 16px;font-size:12.5px}
+  .hd-in{height:66px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .hwi{transform:none!important;animation:none!important}
+  .hero .lead,.hero .hcta{opacity:1!important;animation:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .amb i{animation:none!important}
+}
+
+/* ---------- ANVILARC signature orbit hero ---------- */
+.orbit-hero{min-height:min(850px,calc(100svh - 74px));display:flex;align-items:center;padding:clamp(70px,8vw,112px) 0 92px;isolation:isolate}
+.orbit-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(42% 65% at 78% 48%,rgba(122,140,62,.19),transparent 72%),radial-gradient(30% 50% at 88% 10%,rgba(214,168,79,.12),transparent 70%),linear-gradient(115deg,#080808 20%,#0b0d08 70%,#080808)}
+.orbit-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);min-height:590px}
+.orbit-copy{position:relative;z-index:3}
+.orbit-copy h1{max-width:12ch;font-size:clamp(42px,6.1vw,82px);line-height:1.02;letter-spacing:-.055em}
+.orbit-copy h1 .hw{margin-right:.12em}
+.orbit-copy h1 .hwi{background:linear-gradient(110deg,#fff 15%,#e7e2d2 58%,#d6a84f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orbit-copy .lead{max-width:48ch;margin-top:25px}
+.orbit-copy .hcta{margin-top:32px}
+.orbit-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:48px;color:#8d8e7c;font-size:9px;letter-spacing:.16em}
+.orbit-proof i{width:3px;height:3px;background:var(--gd1);border-radius:50%}
+.orbit-stage{position:relative;width:min(100%,620px);aspect-ratio:1;justify-self:center;perspective:1100px;isolation:isolate}
+.orbit-stage:before{content:"";position:absolute;inset:14%;border:1px solid rgba(214,168,79,.12);border-radius:50%;box-shadow:0 0 90px rgba(79,93,42,.13),inset 0 0 70px rgba(214,168,79,.06)}
+.orbit-spot{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle at var(--ox,55%) var(--oy,42%),rgba(231,199,124,.17),transparent 42%);filter:blur(12px);pointer-events:none}
+.orbit-halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(122,140,62,.32),rgba(214,168,79,.10) 43%,transparent 72%);filter:blur(28px);animation:orbitBreathe 7s ease-in-out infinite}
+.orbit-object{position:absolute;inset:4%;transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
+.orbit-ring{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(231,199,124,.65);box-shadow:0 0 18px rgba(214,168,79,.08),inset 0 0 18px rgba(214,168,79,.05);transform-style:preserve-3d}
+.orbit-ring:after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:#f5d995;box-shadow:0 0 12px 4px rgba(231,199,124,.8),0 0 34px 9px rgba(214,168,79,.35)}
+.ring-a{transform:rotateX(67deg) rotateZ(0);animation:orbitA 22s linear infinite}
+.ring-b{inset:16%;border-color:rgba(169,185,107,.7);transform:rotateX(58deg) rotateY(34deg);animation:orbitB 17s linear infinite reverse}
+.ring-b:after{background:#b8ce70;box-shadow:0 0 14px 4px rgba(169,185,107,.7)}
+.ring-c{inset:2%;border-color:rgba(214,168,79,.28);transform:rotateX(78deg) rotateZ(40deg);animation:orbitC 31s linear infinite}
+.ring-c:after{width:5px;height:5px}
+.orbit-core{position:absolute;inset:23%;display:grid;place-items:center;transform:translateZ(28px);border:1px solid rgba(231,199,124,.5);background:linear-gradient(145deg,rgba(169,185,107,.24),rgba(17,17,17,.96) 48%,rgba(79,93,42,.45));clip-path:polygon(50% 0,92% 20%,100% 72%,70% 100%,20% 92%,0 42%);box-shadow:0 30px 70px rgba(0,0,0,.8),inset 0 0 38px rgba(231,199,124,.18)}
+.core-glass{position:absolute;inset:8%;background:linear-gradient(135deg,rgba(255,255,255,.17),transparent 34%,rgba(214,168,79,.16) 70%,transparent);clip-path:inherit}
+.core-a{position:relative;font-family:"Space Grotesk",sans-serif;font-size:clamp(90px,15vw,190px);font-weight:700;line-height:1;color:#e7c77c;text-shadow:0 0 18px rgba(214,168,79,.5),0 18px 40px #000;transform:translateY(-2%)}
+.core-logo{position:relative;z-index:2;width:68%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:19%;filter:drop-shadow(0 0 18px rgba(214,168,79,.22));transform:translateZ(2px)}
+.core-glint{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(-120%);animation:coreShine 8s ease-in-out infinite}
+.orbit-caption{position:absolute;left:8%;right:8%;bottom:3%;display:flex;justify-content:space-between;gap:10px;color:rgba(231,199,124,.62);font-size:8px;letter-spacing:.16em}
+.orbit-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;color:#9b9b8b;text-decoration:none;font-size:9px;letter-spacing:.22em;white-space:nowrap}
+.orbit-scroll b{display:block;width:48px;height:1px;background:linear-gradient(90deg,var(--gd1),transparent);animation:scrollPulse 1.8s ease-in-out infinite}
+@keyframes orbitA{to{transform:rotateX(67deg) rotateZ(360deg)}}
+@keyframes orbitB{to{transform:rotateX(58deg) rotateY(34deg) rotateZ(360deg)}}
+@keyframes orbitC{to{transform:rotateX(78deg) rotateZ(400deg)}}
+@keyframes orbitBreathe{50%{transform:scale(1.12);opacity:.8}}
+@keyframes coreShine{0%,30%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@keyframes scrollPulse{50%{opacity:.35;transform:scaleX(.65);transform-origin:left}}
+@media(max-width:900px){.orbit-grid{grid-template-columns:1fr;gap:12px}.orbit-stage{grid-row:1;width:min(76vw,470px)}.orbit-copy h1{max-width:14ch}.orbit-proof{margin-top:32px}}
+@media(max-width:560px){.orbit-hero{padding-top:34px;padding-bottom:100px}.orbit-stage{width:min(88vw,390px)}.orbit-copy h1{font-size:clamp(39px,11vw,58px)}.orbit-caption{font-size:7px}.orbit-proof{font-size:8px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.orbit-ring,.orbit-halo,.core-glint,.orbit-scroll b{animation:none!important}.orbit-object{transform:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="amb" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="hdr"></div>
+<main id="main"></main>
+<div id="ftr"></div>
+<a class="fab" href="#/contact">Start a project</a>
+<script>
+'use strict';
+
+/* ============================================================
+   CONTENT MODEL
+   All routes are generated from these arrays. Nothing is hard-coded
+   into the navigation, so a link cannot drift away from a page.
+   ============================================================ */
+
+const SV = [
+{
+  slug:'web-development', n:'01', name:'Web Development',
+  tag:'Fast, findable, editable websites.',
+  lead:'Custom websites built for speed, clarity and easy editing - designed around how your customers actually arrive and what they need to see first.',
+  problems:[
+    'A site that looks dated next to the businesses you compete with',
+    'Pages that take several seconds to open on a phone',
+    'A content system nobody on your team can actually use',
+    'No clear path from the landing page to an enquiry',
+    'Every small change needing a developer'
+  ],
+  incl:[
+    'Discovery workshop and sitemap',
+    'Custom design system in your brand',
+    'Responsive build, mobile first',
+    'CMS set up for the pages you edit often',
+    'Performance and Core Web Vitals tuning',
+    'Analytics and form routing'
+  ],
+  benefits:[
+    'Pages that open quickly on mid-range phones and patchy networks',
+    'Content your own team can update without a developer',
+    'A structure that grows as you add services',
+    'Clear measurement of what visitors actually do'
+  ],
+  steps:[
+    ['Discovery','We map what you sell, who arrives and what they need to see first. The sitemap comes out of that, not out of a template.'],
+    ['Design','Layouts are designed mobile first, in your brand, with the enquiry path visible on every screen.'],
+    ['Build','Semantic markup, accessible components, and a content model that matches the pages you edit most.'],
+    ['Launch','Redirects, analytics, form testing and a handover session so your team can publish without us.']
+  ],
+  examples:[
+    'A storefront with a filtered catalogue and product detail pages',
+    'A clinic site with an appointment request flow',
+    'A B2B landing page that routes enquiries by service'
+  ],
+  faqs:[
+    ['How long does a typical build take?','A focused marketing site is usually four to eight weeks depending on how many templates and how quickly content is ready. We give a fixed schedule after discovery, not before.'],
+    ['Will I be able to edit the site myself?','Yes. The pages you change often are wired to a content system with plain fields. Layout changes stay with us.'],
+    ['Do you work with an existing site?','Often. If the structure is sound we improve it in place rather than rebuilding. If it is not, we will say so and explain why.'],
+    ['What happens after launch?','A handover session, written notes, and an optional support arrangement for updates and monitoring.']
+  ]
+},
+{
+  slug:'social-media-management', n:'02', name:'Social Media Management',
+  tag:'A content system you can actually sustain.',
+  lead:'A content system that keeps your channels consistent - planned in advance, produced to a standard, and measured against enquiries rather than likes.',
+  problems:[
+    'Posting in bursts and then going quiet for weeks',
+    'Nobody sure what to post next',
+    'Content that does not connect to anything you sell',
+    'Designs that look different every single time',
+    'Hours spent on posts that produce no enquiries'
+  ],
+  incl:[
+    'Channel audit and positioning',
+    'Monthly content calendar',
+    'Caption and creative production',
+    'Scheduling and publishing',
+    'Community replies within agreed hours',
+    'Monthly performance summary'
+  ],
+  benefits:[
+    'A predictable publishing rhythm',
+    'One consistent visual standard across every post',
+    'Content tied to services you actually offer',
+    'Less time deciding, more time reviewing'
+  ],
+  steps:[
+    ['Audit','What you have published, what performed, what the audience actually asks. This sets the format list.'],
+    ['Plan','A monthly calendar built around your business cycle, not around awareness days.'],
+    ['Produce','Three fixed post formats, batch produced, so the design decision is already made before the week starts.'],
+    ['Review','A monthly summary of which posts produced enquiries and which format people responded to.']
+  ],
+  examples:[
+    'A restaurant account with a calendar built around the menu cycle',
+    'A clinic publishing patient questions with fixed answer layouts',
+    'A studio showing finished work in a repeatable three-post format'
+  ],
+  faqs:[
+    ['Do you create the designs too?','Yes - captions, layouts and the photo brief are part of the service. We can work with your existing photography or specify what to shoot.'],
+    ['How many posts a month?','It depends on what you can sustain. A rhythm that survives a busy month is worth more than an ambitious plan that stops.'],
+    ['Which platforms?','We recommend starting with the one or two where your customers already are, rather than spreading across all of them.'],
+    ['Do you reply to comments?','Within agreed hours and on agreed topics. Anything sensitive comes to you first.']
+  ]
+},
+{
+  slug:'ai-agents', n:'03', name:'AI Agents',
+  tag:'Assistants with boundaries and a handover rule.',
+  lead:'Assistants that answer the questions your team answers every day - with a defined scope, a written handover rule, and a clear exit to a human.',
+  problems:[
+    'The same five questions answered by phone every day',
+    'Enquiries arriving after hours and going cold',
+    'Knowledge that lives with one person and nowhere else',
+    'Automation attempts that answer confidently and wrongly',
+    'No record of what was asked or what was said'
+  ],
+  incl:[
+    'Use-case scoping and boundaries',
+    'Knowledge base assembly',
+    'Conversation design and tone',
+    'Integration with your site and channels',
+    'Escalation and handover rules',
+    'Logging and review dashboard'
+  ],
+  benefits:[
+    'Faster first response, including outside working hours',
+    'Consistent answers to routine questions',
+    'Your team freed for work that needs judgement',
+    'A clear record of what was asked and answered'
+  ],
+  steps:[
+    ['Scope','We collect two weeks of real questions and define exactly what the agent may and may not answer.'],
+    ['Knowledge','Your answers are assembled into a structured base the agent retrieves from - not a list of prompts.'],
+    ['Build','Conversation design, handover rules, and the integration with your site or messaging channel.'],
+    ['Test','A fixed question set, run before launch and again after any change to the knowledge base.']
+  ],
+  examples:[
+    'A listing assistant that answers property questions and hands over to an agent',
+    'A booking assistant that qualifies an enquiry before a call',
+    'An internal assistant that answers staff policy questions from a handbook'
+  ],
+  faqs:[
+    ['Will it make things up?','Not if it is scoped properly. The agent answers only from the knowledge base you supply and says plainly when a question falls outside it.'],
+    ['Can it book appointments?','Yes, through a connection to a real calendar or booking system. It should never confirm a slot it has not actually reserved.'],
+    ['What happens when it cannot help?','It escalates. You define the trigger - a specific word, a repeated question, or any request about price negotiation.'],
+    ['Do I need an account with a specific provider?','No. The assistant is built around your data and can use whichever provider you prefer or already have.']
+  ]
+},
+{
+  slug:'ai-automation', n:'04', name:'AI Automation',
+  tag:'Stop re-typing the same information twice.',
+  lead:'Connecting the tools you already pay for so information moves between them without someone copying and pasting it.',
+  problems:[
+    'Data re-typed from one system into another',
+    'Leads sitting in an inbox waiting for manual sorting',
+    'Reports assembled by hand every month',
+    'Processes that break the moment one person is away',
+    'No visibility of where work gets stuck'
+  ],
+  incl:[
+    'Process mapping and bottleneck review',
+    'Workflow design and build',
+    'Form, sheet, CRM and inbox connections',
+    'Error handling and retry rules',
+    'Human approval steps where they matter',
+    'Documentation and handover'
+  ],
+  benefits:[
+    'Hours returned each week from repetitive work',
+    'Fewer transcription errors',
+    'Processes that run when someone is on leave',
+    'Clear visibility of where work is waiting'
+  ],
+  steps:[
+    ['Map','We sit with the person who does the task and write the process down as it actually runs.'],
+    ['Design','Pick the step that creates the most copy-paste, and define what happens when something is missing.'],
+    ['Build','Connect the tools, add approval steps where judgement is needed, and log every run.'],
+    ['Measure','Count how many times a week the workflow completes without someone intervening.']
+  ],
+  examples:[
+    'Enquiry form into a sheet, a CRM record and a notification',
+    'Monthly report assembled from three sources without manual export',
+    'Invoice details captured from an inbox and matched to a client record'
+  ],
+  faqs:[
+    ['Do I need to replace my current tools?','No. The point is to connect what you already use. Replacing tools is a bigger decision and usually not necessary.'],
+    ['What if something breaks?','Every workflow is built with an error path - a retry, a fallback and a notification. Silent failure is the thing we design against.'],
+    ['Can a person stay in the loop?','Yes, and for judgement calls they should. Approval steps are part of the design, not an afterthought.'],
+    ['How do you price it?','Per workflow, after the mapping session. If the mapping shows the task is not worth automating, we will tell you that.']
+  ]
+},
+{
+  slug:'seo', n:'05', name:'SEO',
+  tag:'Search visibility built on intent and hygiene.',
+  lead:'Search visibility built on intent and technical hygiene - not on page volume or promises of first position.',
+  problems:[
+    'Ranking for your own name and nothing else',
+    'Pages targeting keywords nobody actually searches',
+    'A site that is slow, duplicated or hard to crawl',
+    'Reports full of numbers that do not connect to enquiries',
+    'Content published and then never linked to anything'
+  ],
+  incl:[
+    'Technical audit and fixes',
+    'Keyword and intent research',
+    'On-page structure and internal linking',
+    'Local and Google Business Profile work',
+    'Content briefs and publishing plan',
+    'Monthly reporting in plain language'
+  ],
+  benefits:[
+    'Traffic from people already looking for what you sell',
+    'A site search engines can read without guessing',
+    'Content that answers the question before the click',
+    'Reporting you can act on'
+  ],
+  steps:[
+    ['Audit','Technical health, current rankings, and the gap between what you offer and what you have pages for.'],
+    ['Fix','Crawl issues, speed, duplicate content and broken internal links. Fixing comes before publishing.'],
+    ['Build','Pages written to answer a specific question, linked from the pages that already carry authority.'],
+    ['Measure','Positions, enquiries and the pages that produced them - reviewed monthly, in plain language.']
+  ],
+  examples:[
+    'A local service business ranking for neighbourhood searches',
+    'A clinic with one page per treatment and a consistent profile',
+    'A training provider answering course questions in depth'
+  ],
+  faqs:[
+    ['How long before I see results?','Technical fixes can move quickly. Content usually takes months to settle. Anyone promising a specific position in a specific week is guessing.'],
+    ['Do you guarantee first position?','No. Nobody can honestly guarantee that. What we can commit to is a clear plan, honest reporting and work that compounds.'],
+    ['Is local SEO different?','Yes. The profile, the consistency of your name and address, and reviews matter as much as the website itself.'],
+    ['Do you write the content?','We write briefs and can write the pages. Either way they are reviewed by someone who knows your business before publishing.']
+  ]
+}
+];
+
+const PJ = [
+{
+  slug:'aurelia-jewels-storefront', title:'Aurelia Jewels - Storefront Concept', sector:'Retail',
+  tags:['E-commerce','Web Development','CRO'],
+  overview:'A concept storefront for a fine jewellery label: a catalogue filtered by metal, stone and occasion, with product pages built around the questions buyers ask before they commit.',
+  objective:'Show how a small catalogue can be presented so a first-time visitor understands the range in under a minute.',
+  challenge:'Jewellery catalogues are hard to browse: many similar items, few obvious differences, and buyers who need reassurance about sizing, materials and returns before they enquire.',
+  solution:'A faceted filter that narrows by three attributes, product pages that lead with materials and care, and an enquiry path that carries the item reference through to the message.',
+  design:'Dark gallery treatment - deep neutral grounds, one gold accent reserved for actions, generous product imagery, and typography that steps back so the pieces carry the page.',
+  tech:['HTML','CSS Grid','Vanilla JS','CMS-ready structure'],
+  deliverables:['Homepage and collection grid','Filterable catalogue','Product detail template','Enquiry form with item reference','Mobile layouts']
+},
+{
+  slug:'kaya-kitchen-content-system', title:'Kaya Kitchen - Content System', sector:'Hospitality',
+  tags:['Content','Social Media','Design'],
+  overview:'A content system for a neighbourhood restaurant: a monthly calendar, a repeatable post template set, and a photo brief the kitchen can follow without a photographer present.',
+  objective:'Give a small hospitality team a publishing rhythm they can sustain through a busy service week.',
+  challenge:'Restaurant content gets made in the gaps between shifts. Without templates every post becomes a new design decision, and the account goes quiet.',
+  solution:'Three post formats with fixed layouts, a calendar built around the menu cycle, and a short photo brief covering light, angle and plating.',
+  design:'Warm neutral grounds, food photography given room, and a single accent colour per format so the grid reads as one account.',
+  tech:['Design templates','Content calendar','Photo brief'],
+  deliverables:['Monthly calendar','Three post formats','Caption framework','Photo brief','Review checklist']
+},
+{
+  slug:'northline-realty-ai-assistant', title:'Northline Realty - AI Assistant Concept', sector:'Real Estate',
+  tags:['AI Agents','Conversation Design'],
+  overview:'A concept assistant for a residential agency: it answers questions about a listing, qualifies interest, and hands over to an agent with a summary of the conversation.',
+  objective:'Reduce the time spent answering the same listing questions while keeping a human in the conversation.',
+  challenge:'Property enquiries arrive at all hours and repeat the same three questions. A badly scoped assistant would invent details about a property it has never seen.',
+  solution:'A strictly bounded assistant that answers only from a listing sheet, states plainly when it does not know, and escalates on any question about price negotiation.',
+  design:'Chat panel in the site palette, one question per screen, a visible handover control, and a transcript the agent receives.',
+  tech:['LLM API','Retrieval over listing data','Server-side routing'],
+  deliverables:['Conversation script','Knowledge base structure','Escalation rules','Handover summary format','Test question set']
+},
+{
+  slug:'verdant-clinics-appointment-flow', title:'Verdant Clinics - Appointment Flow', sector:'Healthcare',
+  tags:['Web Development','Forms','Accessibility'],
+  overview:'An appointment request flow for a multi-practitioner clinic: choose a service, pick a practitioner, see available windows, and receive a confirmation that explains what happens next.',
+  objective:'Make booking possible without a phone call while keeping the request reviewable by reception.',
+  challenge:'Clinic booking has constraints a plain calendar misses - practitioner availability, appointment length by service, and a reception team that still needs the final say.',
+  solution:'A three-step request that filters practitioners by service, shows realistic windows, and sends a pending request rather than confirming a slot that may not exist.',
+  design:'Calm, high-contrast interface with large touch targets, clear focus states, and no colour-only status indicators.',
+  tech:['HTML','CSS','Vanilla JS','Accessible form patterns'],
+  deliverables:['Service and practitioner selector','Time-slot request step','Pending-state confirmation','Reception summary format','Accessibility notes']
+},
+{
+  slug:'trailhead-learning-local-search', title:'Trailhead Learning - Local Search Concept', sector:'Education',
+  tags:['SEO','Local','Content'],
+  overview:'A local visibility concept for a tutoring centre: a profile-ready structure, location pages that answer real parent questions, and a review request routine.',
+  objective:'Show what a small education business needs in place before paid ads make sense.',
+  challenge:'Local education searches are specific - by subject, level and neighbourhood - and a single generic page cannot answer them all.',
+  solution:'One page per subject and level, a consistent name and address across listings, and a short review request message sent after each term.',
+  design:'Clean editorial layout, readable type sizes, and a structure that keeps the enquiry action visible on every page.',
+  tech:['SEO structure','Schema markup','Local listings'],
+  deliverables:['Page structure plan','Location page templates','Review request wording','Listing consistency checklist','Reporting format']
+},
+{
+  slug:'atelier-nine-brand-landing', title:'Atelier Nine - Brand Landing', sector:'Design Studio',
+  tags:['Web Development','Brand','Animation'],
+  overview:'A single-page brand landing for a small design studio: one message, one action, and motion restrained to a headline reveal and section transitions.',
+  objective:'Test how much a focused single page can do compared with a multi-page site.',
+  challenge:'Studios often build a full site before they know what message converts. A focused page makes the message itself the thing being tested.',
+  solution:'A single scroll narrative - proposition, work, method, contact - with each section revealing on entry and no navigation to distract from it.',
+  design:'Oversized display type, wide margins, a gold rule as the only decoration, and animation that stops when the visitor prefers reduced motion.',
+  tech:['HTML','CSS','IntersectionObserver','Reduced-motion support'],
+  deliverables:['Single-page layout','Scroll reveal system','Contact section','Motion specification','Performance notes']
+}
+];
+
+const IND = [
+  ['Retail and E-commerce',['web-development','seo','ai-automation']],
+  ['Hospitality and Food',['web-development','social-media-management','seo']],
+  ['Real Estate',['web-development','ai-agents','seo']],
+  ['Healthcare and Clinics',['web-development','ai-agents','seo']],
+  ['Education and Training',['web-development','seo','social-media-management']],
+  ['Professional Services',['web-development','seo','ai-automation']],
+  ['Manufacturing and B2B',['web-development','ai-automation','seo']],
+  ['Fitness and Wellness',['social-media-management','web-development','seo']],
+  ['Construction and Interiors',['web-development','seo','social-media-management']],
+  ['Non-profit and Community',['web-development','social-media-management','ai-automation']]
+];
+
+const AR = [
+{
+  slug:'what-an-ai-agent-can-do-for-a-small-business',
+  title:'What an AI agent can do for a small business',
+  cat:'AI Agents', date:'12 January 2026', read:'6 min read',
+  excerpt:'An AI agent is not a chatbot with a better script. Here is what it can realistically take off your desk - and what it should never be asked to decide.',
+  body:[
+    {h:'What an AI agent actually is', p:[
+      'An AI agent is a program that takes a goal, looks at the information it has been given, decides on a next step, and then takes it - often by calling another system such as a calendar, a form or a database. The difference from a scripted chatbot is that it works from context rather than from a fixed menu of replies.',
+      'In a small business that usually means three things: it can read a knowledge base you supply, it can hold a conversation that follows the person rather than a decision tree, and it can hand over to a human at a defined point. Everything else is detail.'
+    ]},
+    {h:'Where it fits in a small business', p:[
+      'The best first jobs are narrow and repetitive. Answering the same questions about opening hours, delivery times, service area or pricing structure. Qualifying an enquiry enough that your team knows who is calling before they pick up the phone.',
+      'A second useful job is capture. An enquiry that arrives at eleven at night and gets answered in the morning has usually gone elsewhere. An agent that acknowledges, collects the details and books a slot does not need to be clever. It needs to be available.'
+    ]},
+    {h:'What it should not be asked to do', p:[
+      'Agents should not quote prices that are not fixed, promise delivery dates, or give advice in a regulated field. The failure mode is not that the model is stupid - it is that it is fluent. A confident wrong answer costs more than no answer.',
+      'Write the boundaries down before you build. If a question falls outside them, the agent should say it does not know and pass it on. That sentence - I do not know, let me get someone who does - is the most valuable line in the whole conversation design.'
+    ]},
+    {h:'How to start without wasting money', p:[
+      'Collect two weeks of real questions from your inbox, your phone and your chat. Group them. The ten most common are your scope. Everything else waits.',
+      'Build against that list, test with the same list, and measure two things: how often the agent answered without a human, and how often it had to escalate. If escalation is high, the knowledge base is thin - not the model.'
+    ]}
+  ]
+},
+{
+  slug:'why-your-website-speed-matters-more-than-you-think',
+  title:'Why your website speed matters more than you think',
+  cat:'Web Development', date:'28 December 2025', read:'5 min read',
+  excerpt:'Speed is not one number, and it is not a score. It is three separate timings that decide whether a visitor stays long enough to read anything.',
+  body:[
+    {h:'What fast actually means', p:[
+      'Speed is not one number. There is the time until the page shows something, the time until it responds to a tap, and the time until the layout stops jumping around. A site can look instant and still feel broken if the button moves as the visitor reaches for it.',
+      'The useful mental model is a person on a mid-range phone, on a train, on a patchy connection. If the page needs a fast connection and a recent device to be usable, a share of your visitors is having a worse experience than you are.'
+    ]},
+    {h:'The three things that usually slow a site down', p:[
+      'Unoptimised images, first and always. A single hero photograph at full resolution can weigh more than the rest of the page combined. Correct dimensions and a modern format fix most of it.',
+      'Then third-party scripts - chat widgets, pixels, tag managers, each one a separate connection. And then fonts: too many weights, loaded without swap, blocking text that would otherwise be readable immediately.'
+    ]},
+    {h:'What to measure before changing anything', p:[
+      'Take a baseline on a real page, not the homepage. Test one service page and one article on a throttled connection. Note the three timings above and the total page weight.',
+      'Change one thing. Measure again. A redesign that improves one number while doubling the weight of the page is not an improvement, and without a baseline you cannot tell the difference.'
+    ]},
+    {h:'Speed is a habit, not a project', p:[
+      'The site that is fast at launch and slow a year later was not badly built. It was badly maintained. Every new image and every new script is a small tax.',
+      'Put the check somewhere it will actually happen: a rule that images are resized before upload, and a look at page weight once a quarter. That is most of the work.'
+    ]}
+  ]
+},
+{
+  slug:'preparing-your-business-for-ai-automation',
+  title:'Preparing your business for AI automation',
+  cat:'AI Automation', date:'15 December 2025', read:'7 min read',
+  excerpt:'Automation fails when it starts with a product demo. The reliable order is the opposite - and it begins with a document, not a tool.',
+  body:[
+    {h:'Start with a process, not a tool', p:[
+      'Automation fails when it starts with a product demo. The reliable order is the opposite: pick a process that is already written down, done the same way every time, and costs someone an hour a week.',
+      'If the process only lives in one person and nowhere else, write it down first. That document is the actual automation work. The tool is the easy part.'
+    ]},
+    {h:'Write the process down properly', p:[
+      'A useful process description has four parts: the trigger that starts it, the steps in order, the decisions and who makes them, and what the finished state looks like. Anything you cannot describe this way is not ready.',
+      'Do it with the person who actually does the task, not the person who manages it. The steps that get skipped in the official version are usually the ones that make it work.'
+    ]},
+    {h:'Where automation breaks', p:[
+      'It breaks on exceptions. The happy path is easy; the tenth enquiry that arrives with half the fields empty is what stops the workflow at six on a Friday evening.',
+      'Design for that case first. Decide what happens when a field is missing, when two records collide, when an API is down. A workflow with no error path is a workflow that will fail quietly.'
+    ]},
+    {h:'A sensible order of operations', p:[
+      'Automate the step that creates the most copy-paste first, and leave the judgement calls alone. Forms into a sheet. Sheet into a CRM. Enquiry into a notification.',
+      'Then measure. Count how many times a week the workflow runs without someone intervening. That number - not the hours saved in a pitch deck - is the honest score.'
+    ]}
+  ]
+},
+{
+  slug:'local-seo-basics-for-small-businesses-in-india',
+  title:'Local SEO basics for small businesses in India',
+  cat:'SEO', date:'2 December 2025', read:'6 min read',
+  excerpt:'For most local searches the first thing a person sees is the map result, not your website. That is where the work starts.',
+  body:[
+    {h:'Your business profile is the front door', p:[
+      'For most local searches, the first thing a person sees is the map result, not your website. That means the profile - categories, hours, photos, services, questions and answers - deserves the same care as your homepage.',
+      'Fill every field. Choose the most specific category available rather than the broadest. Add real photographs of the premises and the team. Hours that are accurate during a festival week are better than hours that are only right in March.'
+    ]},
+    {h:'Consistency across listings', p:[
+      'Your name, address and phone number should read identically everywhere: your site, your profile, directories, social pages. Small variations are not fatal, but they make it harder for search engines to be confident that these are the same business.',
+      'Use the same format for the address every time, including abbreviations. If you have moved, update the old listing rather than creating a new one.'
+    ]},
+    {h:'Reviews: ask, do not chase', p:[
+      'A steady trickle of genuine reviews beats a burst followed by nothing. The reliable way to get them is to ask at the moment the work is finished, with a short personal message and a direct link.',
+      'Reply to every review, including the bad ones. A calm, specific reply to a complaint tells the next reader more than a page of testimonials.'
+    ]},
+    {h:'Pages that answer local questions', p:[
+      'One page per location, or per service-and-area combination, written for a person rather than for a keyword string. Include the questions people actually call to ask: parking, timings, service area, what to bring.',
+      'Add the practical details - a map, a landmark, public transport, the phone number - in text, not only inside an image. And link those pages from the main navigation so they are not orphans.'
+    ]}
+  ]
+},
+{
+  slug:'social-media-content-calendars-you-can-maintain',
+  title:'Social media content calendars you can maintain',
+  cat:'Social Media', date:'20 November 2025', read:'5 min read',
+  excerpt:'Most calendars collapse because they are built for a perfect month. Build for your worst week instead.',
+  body:[
+    {h:'The calendar is not the content', p:[
+      'A calendar is a promise about rhythm, not a folder of finished posts. The reason most calendars collapse is that they are built for a perfect month - three posts a week, every week, designed from scratch each time.',
+      'Build for your worst week instead. If you can produce two posts in a bad week, plan two. A modest rhythm that survives is worth more than an ambitious one that stops in March.'
+    ]},
+    {h:'Pick a rhythm you can keep', p:[
+      'Decide the formats before the topics. Three formats is usually enough: something that shows the work, something that answers a question, something that shows the people. Each format has a fixed layout so the design decision is already made.',
+      'Then batch. Write four weeks of captions in one sitting, shoot a month of photographs in one session. The gap between producing and publishing is what makes the schedule survivable.'
+    ]},
+    {h:'Repurpose before you create', p:[
+      'One piece of work should produce several posts: the finished result, the detail nobody sees, the question a customer asked, the mistake you fixed. This is not recycling. It is showing the same work from different angles.',
+      'Keep a running list of the questions customers ask. That list is your content plan for the next quarter, and it never runs dry.'
+    ]},
+    {h:'Measure two things only', p:[
+      'Which posts produced enquiries, and which format people responded to. Everything else - reach, impressions, follower count - is context, not a target.',
+      'Review monthly, not daily. A month is long enough to see a pattern and short enough to change the next one.'
+    ]}
+  ]
+},
+{
+  slug:'choosing-a-stack-for-a-business-website',
+  title:'Choosing a stack for a business website',
+  cat:'Web Development', date:'8 November 2025', read:'7 min read',
+  excerpt:'Four things decide whether a stack is right for a business site - and none of them is whether the framework is fashionable this year.',
+  body:[
+    {h:'What actually matters', p:[
+      'Four things decide whether a stack is right for a business site: how fast you can publish a change, who can make that change, what happens when something breaks, and whether you can move later.',
+      'The framework is rarely the deciding factor. The content model, the hosting and the person maintaining it matter far more than whether the build tool is in fashion.'
+    ]},
+    {h:'Common options and who they suit', p:[
+      'A managed platform suits a business that publishes often and has nobody technical on staff. A static site generator suits a site whose pages change rarely and whose speed matters a lot. A custom application suits a business with processes a page cannot express.',
+      'Most small business sites need the first or the second. A custom build is justified by a specific requirement, not by ambition.'
+    ]},
+    {h:'The hidden cost of a custom build', p:[
+      'Custom means someone has to maintain it. Dependencies age, hosting changes, a form provider changes its API. If there is no arrangement for that work, the site slowly becomes a liability that nobody wants to touch.',
+      'Ask before you build: who fixes this in two years, and what does that cost? If the answer is nobody, choose the simpler option.'
+    ]},
+    {h:'Decide with a two-year view', p:[
+      'Write down what the site needs to do in two years - pages, languages, integrations, volume. Then choose the simplest option that still handles it.',
+      'And keep an exit. Content in a structured form, images stored normally, no dependency on a single proprietary widget. A site you can leave is a site you can also improve.'
+    ]}
+  ]
+}
+];
+
+const CATS = ['All'].concat(Array.from(new Set(AR.map(a => a.cat))));
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cut = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '\u2026' : s;
+
+/* LOGO - replace this SVG with the official ANVILARC MEDIA mark when supplied */
+const LOGO = '<img class="brand-logo" src="data:image/webp;base64,UklGRm4QAABXRUJQVlA4WAoAAAAgAAAAMwEAQwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgggA4AAPBQAJ0BKjQBRAE+bTaXSKQjIqEhlApggA2JZ27c/7x4QRnxYaVzZ4R0O7XhzEQJw/5x9gD9B/8B/R+sb5gP2A/bn3//RT/8PUA/4HUAc+z7I/7hejt/89Ym9K/3ftg/wX5Sdiz6g9u8439uf2n9y4j+AF+N/zz/G/lj/SuGZAB9Vf+F6gM0rIA4FqgB4lX1F5+vqT2C/5z/d/+n2QPR3HDu7u7u7u7u7u7u5krw+Tq6418cGJTQjEgDcI6Cj/FoW5nC5jevPNEdc6yxmZmZm5mGqkeNyoZzbO/UU0+WZmYsWs8zMXzS4S8TbUWHqNEREt8p3d3by+3v91lxX2wRoiIprBgLmK+IDPeI+3d2OCdb9LIIjiJBrBf6P4flp6rQR93TMEOh5mVuEzrLpqEy6TtPR3IgwZARO7U8Chn9u3wFouPz2W+P7S53CFtT/sNoMyp3UX/Ird9A1z85Xu33f+5QW0TuzMGbwca8U5fIBS1rbRZuWqxrCf3LYmA6FfHF7MGe/eUVbt0WpQSALejpz//uI+OvHjZxYvmM5AEP6irV4kbmqkWvck5gvjaEz//PwS3vt3bz/DRoqORbaB+8Xw5PNvpiQ3O7vLMaA7/1flEQ0ZyOZVf/+sy3YS4eexn65ORQf8xHP0AHDI9TauXzct2o+gO/t79I+Q9/JczFDUI48e6MdtiolymImwaJ9z3+xwKY+PsQT70YF47DOLMuSJz+20SokOSfJYsNWX2hBdVVVVZC6b7ws3Ovfq7INuG27u7u7u7sm1xWuH3UxUbGYY23d3d3d2GYd+p0vnx4di0EZKpqHn7uyIocv+ck5qs+tHF3d3dwNDG7ZyA24JOwDvpQS/1VVVVVVVVVVVVVVTQAAP7794mtzxAAkNB7cAdCvO7m8dflR56YU1eZiZUq5zb84s+2PY6KiMMc0HGtClC/eCLrBMkaR0guIxHgYiHLYXNEo2U5u/otak0uyOnmj/XCSwhpYfauBr0tRSJ6QfL3qcfusOcK6/agZuxop2rM7oTVH7UjyfcVRGHbvN6bvikCLTWrCOdH5gKEWBysiDQ11ExoXkifZ29efF67zy7HYCY35JIxRDjU91Ts7OhJwbPbkow+24OMUchyzobtRKM66IFF6QDLFRFdn36hIhZ791mNMgFS1UOl9DO6LSuVREKWE5msb+jQbiAfyvvONCVWgJsbItMDls2B3jkLogcOoAuuIX/fMALP2jCiITlXZsLrbuMTkAIMw+6zohJnu0fWLyJ2TGLykjKfMI5Pdms/jEIhq/80wSB3cI/1b59+6EiHjfixbPWdNvAcOV12dCuq9ZGpJaOk9+CxrDvrDrbUoLf20hpqDiVR9KEwuurzmjD+j2wpdEmEXo7lyvgvtHnuhZTPWXY66kQzgQXm126zOJwcgdlSFrw2G1ZD5GBhZcxZC0w2i+AcWGzbWSSR49sArGfPlTVBVp/AJluI/It4iSdaxXDzId98/C91m9eci20F5EIXeo00cbALwG6ZfqkZIJgB2I/UMY62lqjStxFmg5jhEO0d1rP1ND0/uZGI9BSmMf1w88d0NmKagZkVyHVjmB9LEZahgXRxQO6r9ue6MJdE0ErnEcelOU+rTqaBkoOHSPv76h2/0KYzTy9Jd8s+U8EJtIycBJdepIxwpfIf9Ouifj1Bi4heRuNVXhBn5n5nWv3djV2KZx/sz4OJ9rfvNVU+WP950znFMAoL6fk4HHfY/j8ZpaPVH79y2EdfrguKshZ+DK0sG7QgqiK9vs9JSpLptPaYKv+CyO3NlhU2v5V/VaxgdDgTtWzxZ5ql3kW7dWmHNL+3+ekpcS1/oiv/4NRzPsXjankTEjArVJ3qJvaM+q21E4uOxsTqXfixeJiKWHN36f9yjPUq8XhSCSy26/SuJxyWievSQ4WSOk+EEpTbXA4irrm2WfIv/XM5xZfmGIB/caYlAKmhJ62OlUovuPHG9TS+jtxz48oblEI/7DgyF81m47QxDNAdJxIt/xS2xa7tWnXbogqNEjLcG891GrbmkEA36cykVrWGSirMovEtWF4DwX8xpqORTHPgQppgm+QTD28HtzQFP2wbxgeuP7PkxI8b42baHD/QpPpMG//ZME01qvdn1FsbejCn1WlnW71/bw048k8DU6XllxpMzakTTs3gtrVONZsX7wie/vMX+hAguTBhRf4u9Vdcw30/noK5OwEsd9baeZfSC8NCiXkpr7NegqBTSpVFy++3pmbfzrzQMQIMykRLaU1U3uo12f9yIuzK8P+IlcmzC6P1nvlEHs2BCPNr1d+CTorJPKr+P1UZdxN6Sunl//b2qkCxKY3154MbWQvHNqNFq51cNcqkt7KDjT8N1imfFmQ6L1LnsJ9JGFmM5vnYTkfMs6zsG+QPAbpaaCyRb/Ik+ULGBstHwtBEzv7gTg8CgG0cNnqm5I/CrV60HCA6HxEMxTi2WY3C5NlxKq852J65UjietBUfDPUjqP3AKgYBZRQdePQb1+BvrqFSVHSUgFY60k5cwEfofOOxt+Do6pOM7moztX0rxTGSPyzbSS5ukvfY8oRcRyBf/AHFnHjPyIpum2w4bS/6KEDCgQkOZKU4IodVDfd4+QjysuJtwZAaoj/4g2cSgU0EW+ubTBTQBqmxUOsGuNvNMLEmEIchfaVTTaWd9pvtA0wRJT8n/Pp2xLWoLPTy/XVT71HEag4cSfZT+MVVCIF4IbgtoHSru4pTcBDiGwsvava2KBUC1XBK6kOu/LusdTIdRlf971GG5nnPpMVOfr4IUKH7qEsFt5SMqQXewcE1E3UFNYAbcOD9GiArM8ALmnDeMUHffvtdWQjvNcWtf9ft6x3beR62RAI2IeGTrDx4BS5Rq6f/XLzO/2pEBBQOwnw6qGZbnjjqmiQanbWXoKH8g4sHuwC3BqZaYpdecvL+MdX//kV1niB8a/7NWyJuSCY7XhrSLgTNEaRpC0S8xhPYNQUP6mJqsHp3hbusMvmCv7zQ9LNuTZY3Lro7Yl0nuwMaAcMBGbVbc1iUnNZCaIiUwz6kbtKPDjHKaiB5NFo98r1yWJOsSG363n+KjLF9vqiyVBf3bg/XTDd2rEqso+7xg/6VIWpNoxqQC5NuqcwVwhJJxurhxLJEeeQnStscNJtbBHP/+PjJy9jp2+4zlAb3U8sTcfmF5KbTRbGj6x+5cws2oQA4an13llUxxMVvbxhoFsgZxyTt5yP1jH9/RiDDV7wgG68QRsq8insJ/tGj0WZgejDWPNaWQT3yuYJW1Osf5YIB4ttAbFCLbAnq0k/csq0ItP8WfOjaesBVvL9dsI176aMD+m9mJvqNUsZzZCYcPeA3GFgXokWCy+NY90ug4Kn38jgIftQHMD833ma/zCnr8d0dUYGWoLfe+sSv4ujXea/D7iDcihPbEcTDHCJoaYeNCglZBJ72XWyR8vCmB3UwlbKTx+SkVn+m616g57tn/yMC6jNS8Hhbf24xedEdyRbk8H+8WdBwbF+NcqzVXYdQYI3LGCvtLf1MStSBZDiHEgo6i9GXh3q40qFcFBG0t6KJzCJy6yw10d6N0DNhTBQhsfM0hSaRQt8XZzyovuv3fJAdHFycOLoTZAQgAcmti0qYEpvf2/hk1wsmrUIjpIxCQcvE3RG1vq0uuEzSWMEBaQhxZeXdure5UOlS3FyTWxPh4bP7um9Wjb5qUnvgdqb7Zw4wXysIPB0NSoW6FeFXNOY+KBPx4cQaME7z5ooOT3YBpP5wgQQUlBGydWT0IUXqjrAeRodhpeOeuxpr88K8kRbAohVKddMC2Hm95w+33TDmyh3eS1yUBqYXopE43r4xq/S4x5TQ64Zt/y4NTX8e2jfAKC6dplmYvWd4zcWyqJse0uhYdzZnCxL5XpxYF99pFGGBLm8h3yOfbeQkmF3Z1iMI0ee0jRxIcOORph5jzAqZK4y4z/E2sZ7eM3Pw/2MD2KZBs4vl//4puBxaXpifj/3/PetUN7ZgqGcvBvsXmLkoDHS9ZCSeuitSUjX07aHDxS99bV2dmDRlY1vqprovp7c0o/x4Vvmvrk4QvDDgVL3u7DS8wMINlOiK/Tkb1gzIkMW7+OADjFJBT9eae7eZC66be7n3syhg/YDwK/kvFaJHgvg8ZXW3CM4yWn+xlKlWDG28QDKLbY2XJd/ERvm/4SwyaEhJjO9xb16h1hBIyOk0oNsfliq29isLGD4a9Dg9Jg5LSFlrTv8rPWT83emsa/XWsgXG985/l2iQJ1bT4wKTsgBe8q5bEm0kGHeNhoPR1U6TJuvjr2lk9j9wNtKG/LllB6cm1xX94FGZc92C52eKedIKmWPJf5I7glh9y8gkUmMVf4RAr0G/PuctsphT8X7YC61ZOyArz74kr+KzpmJm9g4t77gUOp6qXv25ZB4y8dMt6mbKE+koY1u3Y3/pyaIkdXSxBOHaiOlwwwp7b2YxYXm/8hqrgAAFL7VAQUo5lfaFnc5riql/sFefemJwQPVmzHsS+sTcNzfHQSGn02cH6eiAQTuQdj2jN6dDaQRAj3m5gmQRWzNlhKuoSa1tGqjq3gZ7Ns/qyikwUWD2kkIkcbYMakHYNDFn/cYxM8zbSkFRxzd7kMA+MgK/kHfGiSaT5w6v5umTdjBkzMYvXdX2lM7ngc/6nMpa9D4Ibl75kMynGsIE+sGsGQJMqRfRfPsQHx3Q0Z4A8vkIg2Z4yBlO1I7twWsI9Wpcl8XsH5jfn6vzT47++IVzbUo/4O5krV1I0unjiAQkY2Lwpu+pTb/eas144dpUtotE5Nd2IfR4bOt1r84sBFSc1wcU0ET6L/Sm+SRjXtPmh4u/HM8SoNFlqappnhWpYc9AxZ2Us7GPL8E4sI9SQRIrPiIQDY6q9RbcIOfb+HoDIcITTbvfLxSurw8KG7/u2h+QqnIgq+x21JBPgEkMXxCm49r2LQdkYujF//XmAAAAAAA=" alt="ANVILARC MEDIA icon" width="40" height="40">';
+
+const STEPS = [
+  ['Discover', 'We map what you sell, who arrives and what they need to see first.'] ,
+  ['Design', 'Layouts are designed mobile first, in your brand, around the enquiry path.'],
+  ['Build', 'Semantic markup, accessible components, and a content model that fits.'],
+  ['Launch', 'Redirects, analytics, testing and a handover session for your team.']
+];
+
+function crumbs(items){
+  const out = [];
+  items.forEach((it, i) => {
+    if (i) out.push('<span>/</span>');
+    out.push(it[1] ? '<a href="#' + it[1] + '">' + it[0] + '</a>' : '<span>' + it[0] + '</span>');
+  });
+  return '<nav class="crumbs" aria-label="Breadcrumb">' + out.join('') + '</nav>';
+}
+
+function band(){
+  return '<section class="sec"><div class="wrap"><div class="band rv">' +
+    '<span class="eyebrow">Next step</span>' +
+    '<h2>Tell us what you are trying to fix.</h2>' +
+    '<p class="lead" style="margin-top:16px">A short conversation is usually enough to know whether we can help. If we are not the right fit, we will say so.</p>' +
+    '<div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">' +
+    '<a class="btn btn-p" href="#/contact">Start a project <span class="ar">&rarr;</span></a>' +
+    '<a class="btn btn-g" href="#/services">See services</a></div>' +
+    '</div></div></section>';
+}
+
+function faqBlock(items){
+  return '<section class="sec"><div class="wrap">' +
+    '<div class="rv"><span class="eyebrow">FAQ</span><h2>Questions, answered.</h2></div>' +
+    '<div class="rv" style="margin-top:32px;max-width:820px">' +
+    items.map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('') +
+    '</div></div></section>';
+}
+
+function pjCard(p, i){
+  return '<a class="pj rv" style="--d:' + (i * 80) + '" href="#/portfolio/' + p.slug + '">' +
+    '<div class="pj-thumb"><span class="demo">Demonstration</span>' +
+    '<div class="pj-ov"><b>' + p.title + '</b><span>' + p.sector + '</span></div></div>' +
+    '<div class="pj-body"><p>' + cut(p.overview, 128) + '</p></div></a>';
+}
+
+function artCard(a, i){
+  return '<a class="card rv" style="--d:' + (i * 70) + ';text-decoration:none" href="#/insights/' + a.slug + '">' +
+    '<span class="tag">' + a.cat + '</span>' +
+    '<h3 style="margin:16px 0 10px">' + a.title + '</h3>' +
+    '<p style="font-size:14px;color:#9E9E95">' + a.excerpt + '</p>' +
+    '<span style="display:inline-flex;gap:8px;margin-top:18px;font-size:13px;font-weight:600;color:var(--gd1)">Read article <span>&rarr;</span></span>' +
+    '</a>';
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+function Home(){
+  const h1 = 'Websites that load. Agents that help. Search that finds you.';
+  const words = h1.split(' ').map((w, i) => '<span class="hw"><span class="hwi" style="--i:' + i + '">' + w + '</span></span>').join(' ');
+  return '<section class="hero orbit-hero" id="home-hero"><div class="wrap"><div class="orbit-grid">' +
+    '<div class="orbit-copy"><span class="eyebrow">ANVILARC MEDIA · DIGITAL SYSTEMS STUDIO</span><h1>' + words + '</h1>' +
+    '<p class="lead">We design and build the web presence, assistants and automated workflows that let a small team look and operate like a larger one.</p>' +
+    '<div class="hcta"><a class="btn btn-p magnetic" href="#/contact">Start a project <span class="ar">&rarr;</span></a>' +
+    '<a class="btn btn-g magnetic" href="#/services">Explore services</a></div>' +
+    '<div class="orbit-proof"><span>WEB DEVELOPMENT</span><i></i><span>AI & AUTOMATION</span><i></i><span>SEARCH VISIBILITY</span></div></div>' +
+    '<div class="orbit-stage" id="orbit-stage" aria-label="Animated ANVILARC orbital sculpture">' +
+    '<div class="orbit-spot"></div><div class="orbit-halo"></div><div class="orbit-object" id="orbit-object">' +
+    '<div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-ring ring-c"></div>' +
+    '<div class="orbit-core"><div class="core-glass"></div><img class="core-logo" src="data:image/webp;base64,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" alt="" aria-hidden="true"><div class="core-glint"></div></div></div>' +
+    '<div class="orbit-caption"><span>01 / DIGITAL INTELLIGENCE</span><span>DESIGNED TO MOVE BUSINESS FORWARD</span></div></div>' +
+    '</div><a class="orbit-scroll" href="#home-services"><span>SCROLL TO EXPLORE</span><b></b></a></div></section>' +
+    '<section class="sec" id="home-services"><div class="wrap"><div class="rv"><span class="eyebrow">Services</span><h2>Five things we do properly.</h2><p class="lead" style="margin-top:14px">Strategy, technology and execution designed to work together.</p></div>' +
+    '<div class="grid g3" style="margin-top:40px">' +
+    SV.map((s, i) => '<a class="card svc rv" style="--d:' + (i * 70) + '" href="#/services/' + s.slug + '"><span class="num">' + s.n + '</span><h3>' + s.name + '</h3><p>' + s.tag + '</p><span class="go">View service <span>&rarr;</span></span></a>').join('') +
+    '<a class="card svc rv" style="--d:350;border-style:dashed" href="#/contact"><span class="num">06</span><h3>Not sure yet?</h3><p>Describe the problem in plain words. We will tell you which of these fits - or that none does.</p><span class="go">Ask us <span>&rarr;</span></span></a>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap"><div><span class="eyebrow">Portfolio</span><h2>Concepts, clearly labelled.</h2></div><a class="btn btn-g sm" href="#/portfolio">All projects</a></div>' +
+    '<div class="grid g3" style="margin-top:36px">' + PJ.slice(0, 3).map(pjCard).join('') + '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Process</span><h2>Four stages, no surprises.</h2></div><div class="proc"><span class="proc-fill"></span>' +
+    STEPS.map((s, i) => '<div class="step rv" style="--d:' + (i * 90) + '"><span class="dot">' + (i + 1) + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>').join('') +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap"><div><span class="eyebrow">Insights</span><h2>Notes we would want to read.</h2></div><a class="btn btn-g sm" href="#/insights">All articles</a></div>' +
+    '<div class="grid g3" style="margin-top:36px">' + AR.slice(0, 3).map(artCard).join('') + '</div></div></section>' + band();
+}
+
+function About(){
+  const vals = [
+    ['Clarity', 'Plain language in proposals, in reporting and on the page.'],
+    ['Craft', 'Details that a visitor will never name but will always feel.'],
+    ['Honesty', 'No invented results, no guaranteed positions, no fake urgency.'],
+    ['Patience', 'We would rather do one thing properly than five things badly.'],
+    ['Ownership', 'You own the accounts, the code and the data. Always.'],
+    ['Restraint', 'Motion and decoration only where they earn their place.']
+  ];
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['About', null]]) +
+    '<div class="rv" style="max-width:800px"><span class="eyebrow">About</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">A small studio that would rather be useful than loud.</h1>' +
+    '<p class="lead" style="margin-top:22px">ANVILARC MEDIA works with businesses that have outgrown a template and do not want an agency they will never speak to again.</p></div>' +
+    '</div></section>' +
+    '<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid g2">' +
+    '<div class="card rv"><h3>Our story</h3><p style="margin-top:14px;color:#A9A9A0;font-size:14.6px;line-height:1.78">We started with a simple observation: most small businesses are not badly run, they are badly represented online. The website is a brochure from three years ago, the enquiries sit in an inbox, and nobody has time to fix either.</p>' +
+    '<p style="margin-top:14px;color:#A9A9A0;font-size:14.6px;line-height:1.78">So we built a studio around the three things that actually change that: a site that works, systems that answer, and search visibility that compounds.</p></div>' +
+    '<div class="card rv" style="--d:120"><h3>The operating model</h3><p style="margin-top:14px;color:#A9A9A0;font-size:14.6px;line-height:1.78">We stay small on purpose. You speak to the person doing the work. Scope is written down before it starts, and changes are quoted rather than absorbed.</p>' +
+    '<p style="margin-top:14px;color:#A9A9A0;font-size:14.6px;line-height:1.78">That means fewer projects at once, and each one getting the attention it needs.</p></div>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="grid g3">' +
+    '<div class="card rv"><span class="eyebrow">Mission</span><h3>Make good businesses visible.</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px">Give small teams the same quality of web presence that large ones take for granted.</p></div>' +
+    '<div class="card rv" style="--d:100"><span class="eyebrow">Vision</span><h3>Quiet technology.</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px">Systems that do their job without asking for attention.</p></div>' +
+    '<div class="card rv" style="--d:200"><span class="eyebrow">Philosophy</span><h3>Measure the enquiry.</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px">Not the impressions. Not the followers. The enquiry.</p></div>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Values</span><h2>Six things we hold to.</h2></div>' +
+    '<div class="grid g3" style="margin-top:36px">' +
+    vals.map((v, i) => '<div class="card rv" style="--d:' + (i * 60) + '"><h3>' + v[0] + '</h3><p style="margin-top:10px;color:#A2A299;font-size:14.2px">' + v[1] + '</p></div>').join('') +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="grid g2" style="align-items:center">' +
+    '<div class="card rv" style="display:grid;place-items:center;min-height:260px;border-style:dashed"><div style="text-align:center"><div style="font-family:Space Grotesk,sans-serif;font-size:44px;color:var(--gd1);line-height:1">S</div><p style="margin-top:12px;font-size:12.5px;color:#7C7C74">Founder photograph<br>to be added</p></div></div>' +
+    '<div class="rv" style="--d:120"><span class="eyebrow">Founder</span><h2>Sahil</h2><p class="lead" style="margin-top:16px">ANVILARC MEDIA is led by Sahil, who works directly on every project - from the first conversation through to handover.</p>' +
+    '<p class="lead" style="margin-top:14px">No account managers, no handoffs between teams. The person who scopes the work is the person who builds it.</p></div>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Why us</span><h2>What you can expect.</h2></div>' +
+    '<div class="grid g4" style="margin-top:36px">' +
+    ['Fixed scope before work starts', 'You own the accounts and the code', 'Plain-language reporting', 'No claims we cannot evidence'].map((t, i) => '<div class="card rv" style="--d:' + (i * 70) + '"><p style="font-size:14.4px;color:#B6B6AD">' + t + '</p></div>').join('') +
+    '</div></div></section>' + band();
+}
+
+function Services(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Services', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Services</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Five services, one connected system.</h1>' +
+    '<p class="lead" style="margin-top:22px">Each one stands alone. Together they cover how a customer finds you, what they see, and what happens after they get in touch.</p></div>' +
+    '<div class="grid g3" style="margin-top:44px">' +
+    SV.map((s, i) => '<a class="card svc rv" style="--d:' + (i * 70) + '" href="#/services/' + s.slug + '"><span class="num">' + s.n + '</span><h3>' + s.name + '</h3><p>' + s.tag + '</p><span class="go">View service <span>&rarr;</span></span></a>').join('') +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Together</span><h2>How they combine.</h2></div>' +
+    '<div class="grid g2" style="margin-top:36px">' +
+    '<div class="card rv"><h3>Website + SEO</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px;line-height:1.72">The site is built so search engines can read it, and content is written to answer the questions people actually type. Fixing one without the other wastes half the work.</p></div>' +
+    '<div class="card rv" style="--d:100"><h3>Website + AI agents</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px;line-height:1.72">The assistant lives where the enquiries already arrive, so a visitor asking at eleven at night gets an answer instead of a form.</p></div>' +
+    '<div class="card rv" style="--d:200"><h3>AI agents + automation</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px;line-height:1.72">Once an enquiry is captured, the workflow moves it - into a sheet, a CRM, a notification - without anyone copying it by hand.</p></div>' +
+    '<div class="card rv" style="--d:300"><h3>Social + SEO</h3><p style="margin-top:12px;color:#A2A299;font-size:14.4px;line-height:1.72">The questions your audience asks on social are the questions they search for later. One content plan feeds both.</p></div>' +
+    '</div></div></section>' + band();
+}
+
+function ServiceDetail(s){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Services', '/services'], [s.name, null]]) +
+    '<div class="rv" style="max-width:860px"><span class="eyebrow">Service ' + s.n + '</span>' +
+    '<h1 style="font-size:clamp(2.2rem,5.2vw,4rem)">' + s.name + '</h1>' +
+    '<p class="lead" style="margin-top:22px">' + s.lead + '</p>' +
+    '<div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-p" href="#/contact?service=' + s.slug + '">Start a project <span class="ar">&rarr;</span></a>' +
+    '<a class="btn btn-g" href="#/portfolio">See related work</a></div></div></div></section>' +
+    '<section class="sec" style="padding-top:0"><div class="wrap"><div class="rv"><span class="eyebrow">The problem</span><h2>What this usually looks like.</h2></div>' +
+    '<div class="grid g3" style="margin-top:34px">' +
+    s.problems.map((p, i) => '<div class="card rv" style="--d:' + (i * 60) + '"><p style="font-size:14.6px;color:#B0B0A7;line-height:1.68">' + p + '</p></div>').join('') +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="grid g2">' +
+    '<div class="rv"><span class="eyebrow">Included</span><h2>What you get.</h2>' +
+    '<ul class="ul" style="margin-top:26px">' + s.incl.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
+    '<div class="rv" style="--d:140"><span class="eyebrow">Outcome</span><h2>What changes.</h2>' +
+    '<ul class="ul" style="margin-top:26px">' + s.benefits.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Workflow</span><h2>How the work runs.</h2></div>' +
+    '<div class="proc"><span class="proc-fill"></span>' +
+    s.steps.map((st, i) => '<div class="step rv" style="--d:' + (i * 90) + '"><span class="dot">' + (i + 1) + '</span><h3>' + st[0] + '</h3><p>' + st[1] + '</p></div>').join('') +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Examples</span><h2>Where this gets applied.</h2></div>' +
+    '<ul class="num-list" style="margin-top:30px;max-width:820px">' +
+    s.examples.map((ex, i) => '<li><i>0' + (i + 1) + '</i><span style="color:#B4B4AB;font-size:15px">' + ex + '</span></li>').join('') +
+    '</ul></div></section>' + faqBlock(s.faqs) + band();
+}
+
+function Portfolio(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Portfolio', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Portfolio</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Concept work, clearly labelled.</h1>' +
+    '<p class="lead" style="margin-top:22px">Every project here is a demonstration concept - not a client engagement. They exist to show how we approach a problem, not to claim a result.</p></div>' +
+    '<div class="rv" style="margin-top:32px"><div class="chips" id="pfc">' +
+    ['All', 'Retail', 'Hospitality', 'Real Estate', 'Healthcare', 'Education', 'Design Studio'].map(c => '<button class="chip" data-c="' + c + '" type="button">' + c + '</button>').join('') +
+    '</div></div>' +
+    '<div class="grid g3" id="pgrid" style="margin-top:34px">' + PJ.map(pjCard).join('') + '</div>' +
+    '</div></section>' + band();
+}
+
+function ProjectDetail(p){
+  const block = (title, text) => '<div class="rv" style="margin-top:34px"><h2 style="font-size:clamp(1.4rem,2.2vw,1.9rem)">' + title + '</h2>' +
+    '<p style="margin-top:14px;color:#B0B0A7;font-size:15.4px;line-height:1.8;max-width:80ch">' + text + '</p></div>';
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Portfolio', '/portfolio'], [p.title, null]]) +
+    '<div class="rv" style="max-width:880px"><span class="demo" style="position:static">Demonstration</span>' +
+    '<h1 style="font-size:clamp(2rem,4.6vw,3.4rem);margin-top:18px">' + p.title + '</h1>' +
+    '<div class="chips" style="margin-top:20px">' + p.tags.map(t => '<span class="chip">' + t + '</span>').join('') + '</div>' +
+    '<div class="note" style="margin-top:26px">This is a demonstration concept created to show an approach. It is not a client project, no real business is represented, and no performance result is claimed.</div>' +
+    '</div>' +
+    block('Project overview', p.overview) +
+    block('Objective', p.objective) +
+    block('Challenge', p.challenge) +
+    block('Proposed solution', p.solution) +
+    block('Design approach', p.design) +
+    '<div class="rv" style="margin-top:34px"><h2 style="font-size:clamp(1.4rem,2.2vw,1.9rem)">Technologies</h2>' +
+    '<div class="chips" style="margin-top:16px">' + p.tech.map(t => '<span class="chip">' + t + '</span>').join('') + '</div></div>' +
+    '<div class="rv" style="margin-top:34px"><h2 style="font-size:clamp(1.4rem,2.2vw,1.9rem)">Expected deliverables</h2>' +
+    '<ul class="ul" style="margin-top:18px">' + p.deliverables.map(d => '<li>' + d + '</li>').join('') + '</ul></div>' +
+    '<div style="margin-top:46px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-p" href="#/portfolio">&larr; Back to portfolio</a>' +
+    '<a class="btn btn-g" href="#/contact">Discuss a project like this</a></div>' +
+    '</div></section>' + band();
+}
+
+function CaseStudies(){
+  const tpl = [
+    ['Challenge', 'What the business was facing, in plain terms.'],
+    ['Strategy', 'The approach chosen and why the alternatives were set aside.'],
+    ['Execution', 'What was actually built, in what order, over what period.'],
+    ['Deliverables', 'The specific artefacts handed over.'],
+    ['Results', 'Measured outcomes, with the measurement method stated.']
+  ];
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Case Studies', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Case Studies</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Verified work, published when it is verified.</h1>' +
+    '<p class="lead" style="margin-top:22px">We publish a case study only when a client has agreed to it and the numbers can be checked. Until then, this page stays empty on purpose.</p></div>' +
+    '<div class="card rv" style="margin-top:40px;padding:44px;text-align:center;border-style:dashed">' +
+    '<h3>No verified case studies published yet</h3>' +
+    '<p style="margin:14px auto 0;max-width:60ch;color:#9C9C93;font-size:14.6px">We would rather show nothing than invent a client, a figure or a result. As soon as a project is completed and the client agrees, it will appear here with the method behind every number.</p></div>' +
+    '<div class="rv" style="margin-top:56px"><span class="eyebrow">The format</span><h2>What a case study here will contain.</h2></div>' +
+    '<div class="grid g3" style="margin-top:30px">' +
+    tpl.map((t, i) => '<div class="card rv" style="--d:' + (i * 70) + '"><span class="num" style="font-family:Space Grotesk,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--ol3)">0' + (i + 1) + '</span><h3 style="margin-top:12px">' + t[0] + '</h3><p style="margin-top:10px;color:#A2A299;font-size:14.2px">' + t[1] + '</p></div>').join('') +
+    '</div></div></section>' + band();
+}
+
+function Industries(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Industries', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Industries</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Sectors we understand well enough to be useful in.</h1>' +
+    '<p class="lead" style="margin-top:22px">The services are the same. What changes is the questions, the buying cycle and the constraints.</p></div>' +
+    '<div class="grid g3" style="margin-top:44px">' +
+    IND.map((ind, i) => '<div class="card rv" style="--d:' + (i * 50) + '"><h3>' + ind[0] + '</h3>' +
+      '<div class="chips" style="margin-top:16px">' + ind[1].map(sl => { const s = SV.find(x => x.slug === sl); return '<a class="chip" href="#/services/' + sl + '">' + (s ? s.name : sl) + '</a>'; }).join('') + '</div></div>').join('') +
+    '</div>' +
+    '<div class="card rv" style="margin-top:36px;text-align:center;border-style:dashed"><h3>Not on the list?</h3>' +
+    '<p style="margin:12px auto 0;max-width:56ch;color:#9C9C93;font-size:14.4px">Most of what we do is not industry specific. Describe the problem and we will tell you honestly whether we have seen it before.</p>' +
+    '<div style="margin-top:22px"><a class="btn btn-p" href="#/contact">Talk to us</a></div></div>' +
+    '</div></section>' + band();
+}
+
+function Process(){
+  const detail = [
+    ['Discover', 'A conversation, then a written scope.', 'We ask what the business does, who arrives, and what happens after an enquiry. You get a sitemap, a scope and a schedule in writing.'],
+    ['Design', 'Layouts before code.', 'Mobile first. The enquiry path is visible on every screen. You review real pages, not mood boards.'],
+    ['Build', 'Semantic, accessible, measured.', 'Components are built once and reused. Performance is checked on a throttled connection before launch.'],
+    ['Launch', 'Handover, not dependency.', 'Redirects, analytics, form testing, and a session so your team can publish without us.']
+  ];
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Process', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Process</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Four stages. Written down before we start.</h1>' +
+    '<p class="lead" style="margin-top:22px">No stage is a surprise and no stage is a black box. You always know what is being done and what you will receive.</p></div>' +
+    '<div class="proc"><span class="proc-fill"></span>' +
+    detail.map((d, i) => '<div class="step rv" style="--d:' + (i * 90) + '"><span class="dot">' + (i + 1) + '</span><h3>' + d[0] + '</h3><p style="color:var(--gd1);font-size:12.5px;letter-spacing:.04em;margin:6px 0 10px">' + d[1] + '</p><p>' + d[2] + '</p></div>').join('') +
+    '</div>' +
+    '<div class="grid g3" style="margin-top:56px">' +
+    [['Fixed scope', 'The scope is written down before work starts. Changes are quoted, not absorbed silently.'], ['You own everything', 'Accounts, code and data stay yours. There is no lock-in and no proprietary platform.'], ['Honest reporting', 'We report what happened, including when something did not work.']].map((x, i) => '<div class="card rv" style="--d:' + (i * 80) + '"><h3>' + x[0] + '</h3><p style="margin-top:10px;color:#A2A299;font-size:14.2px">' + x[1] + '</p></div>').join('') +
+    '</div></div></section>' + band();
+}
+
+let IQ = '', IC = 'All';
+
+function Insights(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Insights', null]]) +
+    '<div class="rv" style="max-width:820px"><span class="eyebrow">Insights</span><h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">Notes on building for the web.</h1>' +
+    '<p class="lead" style="margin-top:22px">Original writing on web development, AI agents, automation and search. No statistics we cannot source.</p></div>' +
+    '<div class="rv" style="margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">' +
+    '<input id="iq" type="search" placeholder="Search articles" aria-label="Search articles" style="max-width:320px">' +
+    '<div class="chips" id="icc">' + CATS.map(c => '<button class="chip" data-c="' + c + '" type="button">' + c + '</button>').join('') + '</div>' +
+    '</div>' +
+    '<p id="ic" class="mut" style="margin-top:18px;font-size:13px"></p>' +
+    '<div class="grid g3" id="ig" style="margin-top:22px"></div>' +
+    '</div></section>' + band();
+}
+
+function refreshInsights(){
+  const g = $('#ig');
+  if (!g) return;
+  const q = IQ.trim().toLowerCase();
+  const list = AR.filter(a => (IC === 'All' || a.cat === IC) && (!q || (a.title + ' ' + a.excerpt + ' ' + a.cat).toLowerCase().indexOf(q) > -1));
+  g.innerHTML = list.length ? list.map(artCard).join('') : '<p class="mut" style="grid-column:1/-1">No articles match your search.</p>';
+  const c = $('#ic');
+  if (c) c.textContent = list.length + ' of ' + AR.length + ' articles';
+  initReveal();
+}
+
+function Article(a){
+  const others = AR.filter(x => x.slug !== a.slug);
+  const rel = others.filter(x => x.cat === a.cat).concat(others.filter(x => x.cat !== a.cat)).slice(0, 3);
+  const url = location.href;
+  return '<section class="sec"><div class="wrap"><div class="art">' + crumbs([['Home', '/'], ['Insights', '/insights'], [a.cat, null]]) +
+    '<span class="tag">' + a.cat + '</span>' +
+    '<h1 style="font-size:clamp(2rem,4.4vw,3.2rem);margin-top:18px">' + a.title + '</h1>' +
+    '<div class="meta"><span>By Sahil</span><span>' + a.date + '</span><span>' + a.read + '</span></div>' +
+    a.body.map(sec => '<h2>' + sec.h + '</h2>' + sec.p.map(t => '<p>' + t + '</p>').join('')).join('') +
+    '<div class="share"><button class="btn btn-g sm" id="cpy" type="button">Copy link</button>' +
+    '<a class="btn btn-g sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(a.title + ' ' + url) + '">Share on WhatsApp</a>' +
+    '<a class="btn btn-g sm" href="#/insights">&larr; All articles</a></div>' +
+    '</div></div></section>' +
+    '<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Related</span><h2>More from the journal.</h2></div>' +
+    '<div class="grid g3" style="margin-top:30px">' + rel.map(artCard).join('') + '</div></div></section>';
+}
+
+function Contact(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Contact', null]]) +
+    '<div class="grid g2" style="gap:48px;align-items:start">' +
+    '<div class="rv"><span class="eyebrow">Contact</span><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">Tell us what you are trying to fix.</h1>' +
+    '<p class="lead" style="margin-top:20px">Fill in the form and we will reply within one working day. If it is easier, email us directly.</p>' +
+    '<p style="margin-top:18px"><a class="btn btn-g" href="mailto:anvilarc2@gmail.com">anvilarc2@gmail.com</a></p>' +
+    '<div class="note" style="margin-top:26px">This form is not connected to a database yet. Submitting will validate your details, but nothing will be sent or stored.</div></div>' +
+    '<form class="fm card rv" id="cf" novalidate style="--d:120">' +
+    '<div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>' +
+    '<div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div></div>' +
+    '<div class="row"><div><label for="f-phone">Phone</label><input id="f-phone" name="phone" autocomplete="tel"></div>' +
+    '<div><label for="f-business">Business</label><input id="f-business" name="business"></div></div>' +
+    '<div class="row"><div><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Select a service</option>' + SV.map(s => '<option value="' + s.slug + '">' + s.name + '</option>').join('') + '<option value="other">Something else</option></select></div>' +
+    '<div><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option value="">Select a range</option><option value="under-25k">Under 25,000</option><option value="25k-50k">25,000 - 50,000</option><option value="50k-1l">50,000 - 1,00,000</option><option value="1l-plus">1,00,000+</option><option value="not-sure">Not sure yet</option></select></div></div>' +
+    '<div><label for="f-industry">Industry</label><input id="f-industry" name="industry"></div>' +
+    '<div><label for="f-msg">Project description</label><textarea id="f-msg" name="message" required placeholder="What are you trying to fix, and by when?"></textarea></div>' +
+    '<div id="fmsg" aria-live="polite"></div>' +
+    '<button class="btn btn-p" type="submit">Send enquiry <span class="ar">&rarr;</span></button>' +
+    '</form></div></div></section>';
+}
+
+function Consultation(){
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], ['Consultation', null]]) +
+    '<div class="rv" style="max-width:760px"><span class="eyebrow">Consultation</span><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">Book a call.</h1>' +
+    '<p class="lead" style="margin-top:20px">A 30-minute conversation about what you are trying to fix and whether we can help. No pitch deck, no obligation.</p></div>' +
+    '<div class="note rv" style="margin-top:32px;max-width:760px"><strong>Scheduling is not configured yet.</strong><br>No booking calendar is connected to this page, so no slot can be reserved here. Until a booking provider is linked, please email <a href="mailto:anvilarc2@gmail.com" style="color:var(--gd2)">anvilarc2@gmail.com</a> and we will arrange a time directly.</div>' +
+    '<div style="margin-top:30px"><a class="btn btn-g" href="#/contact">Send a message instead</a></div>' +
+    '</div></section>';
+}
+
+function Legal(kind){
+  const isP = kind === 'privacy';
+  const title = isP ? 'Privacy Policy' : 'Terms of Use';
+  const body = isP ? [
+    ['What we collect', 'If you send an enquiry we receive the details you provide: name, email, phone, business name, service, budget, industry and your message.'],
+    ['How it is used', 'Only to reply to your enquiry and to carry out work you have asked for. We do not sell your details or add you to marketing lists.'],
+    ['Storage', 'Enquiry records are held in a secure database with access limited to the administrator. This site currently has no database connected, so no enquiry is stored.'],
+    ['Cookies', 'This site does not set advertising or tracking cookies.'],
+    ['Your rights', 'You can ask for a copy of the information you sent, or ask us to delete it, by emailing anvilarc2@gmail.com.']
+  ] : [
+    ['Content', 'All text, design and code on this site belongs to ANVILARC MEDIA unless stated otherwise. The demonstration projects are illustrative concepts.'],
+    ['No guarantees', 'Nothing here is a guarantee of results. Search positions, timelines and outcomes depend on factors outside our control.'],
+    ['Enquiries', 'Sending an enquiry does not create a contract. Work begins only after a written scope has been agreed.'],
+    ['Liability', 'Information on this site is provided as general guidance and is not professional advice for your specific circumstances.'],
+    ['Contact', 'Questions about these terms can be sent to anvilarc2@gmail.com.']
+  ];
+  return '<section class="sec"><div class="wrap">' + crumbs([['Home', '/'], [title, null]]) +
+    '<div class="art rv"><h1 style="font-size:clamp(2rem,4.4vw,3rem)">' + title + '</h1>' +
+    '<p class="mut" style="margin-top:14px;font-size:13px">Last updated: placeholder date - review before publishing.</p>' +
+    body.map(b => '<h2>' + b[0] + '</h2><p>' + b[1] + '</p>').join('') + '</div></div></section>';
+}
+
+function NotFound(){
+  return '<section class="sec" style="min-height:58vh;display:grid;place-items:center;text-align:center"><div class="wrap">' +
+    '<div class="rv"><span class="eyebrow" style="justify-content:center">404</span>' +
+    '<h1 style="font-size:clamp(2.4rem,6vw,4.4rem)">That page does not exist.</h1>' +
+    '<p class="lead" style="margin:20px auto 0;text-align:center">The link may be old, or the address may be mistyped.</p>' +
+    '<div style="margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn btn-p" href="#/">Back to home</a>' +
+    '<a class="btn btn-g" href="#/services">See services</a></div></div></div></section>';
+}
+
+/* ============================================================
+   HEADER / FOOTER / DRAWER
+   ============================================================ */
+function header(){
+  const links = [['About', '/about'], ['Services', '/services'], ['Portfolio', '/portfolio'], ['Case Studies', '/case-studies'], ['Industries', '/industries'], ['Insights', '/insights'], ['Contact', '/contact']];
+  const nav = links.map(l => {
+    if (l[1] === '/services') {
+      return '<li><a class="nv" data-r="/services" href="#/services">Services</a>' +
+        '<div class="dd">' + SV.map(s => '<a href="#/services/' + s.slug + '">' + s.name + '<small>' + s.tag + '</small></a>').join('') + '</div></li>';
+    }
+    return '<li><a class="nv" data-r="' + l[1] + '" href="#' + l[1] + '">' + l[0] + '</a></li>';
+  }).join('');
+  return '<header class="hd"><div class="hd-in">' +
+    '<a class="brand" href="#/" aria-label="ANVILARC MEDIA home">' + LOGO + '<span><span class="brand-t">ANVILARC</span><span class="brand-s">MEDIA</span></span></a>' +
+    '<ul class="nav">' + nav + '</ul>' +
+    '<a class="btn btn-p sm" href="#/contact">Start a project</a>' +
+    '<button class="burger" id="burger" aria-label="Open menu"><span></span></button>' +
+    '</div></header>';
+}
+
+function drawer(){
+  return '<div class="drw" id="drw"><button class="drw-close" id="drwX" aria-label="Close menu">&times;</button>' +
+    '<a href="#/about">About</a><a href="#/services">Services</a>' +
+    SV.map(s => '<a class="sub" href="#/services/' + s.slug + '">' + s.name + '</a>').join('') +
+    '<a href="#/portfolio">Portfolio</a><a href="#/case-studies">Case Studies</a><a href="#/industries">Industries</a>' +
+    '<a href="#/process">Process</a><a href="#/insights">Insights</a><a href="#/contact">Contact</a>' +
+    '<a href="#/consultation">Consultation</a></div>';
+}
+
+function footer(){
+  return '<footer class="ft"><div class="wrap"><div class="ft-grid">' +
+    '<div><a class="brand" href="#/">' + LOGO + '<span><span class="brand-t">ANVILARC</span><span class="brand-s">MEDIA</span></span></a>' +
+    '<p class="mut" style="margin-top:16px;font-size:13.6px;max-width:34ch">Web development, AI agents, automation and search visibility for growing businesses.</p></div>' +
+    '<div><h4>Services</h4>' + SV.map(s => '<a href="#/services/' + s.slug + '">' + s.name + '</a>').join('') + '</div>' +
+    '<div><h4>Company</h4><a href="#/about">About</a><a href="#/portfolio">Portfolio</a><a href="#/case-studies">Case Studies</a><a href="#/industries">Industries</a><a href="#/process">Process</a><a href="#/insights">Insights</a></div>' +
+    '<div><h4>Contact</h4><a href="#/contact">Start a project</a><a href="#/consultation">Consultation</a><a href="mailto:anvilarc2@gmail.com">anvilarc2@gmail.com</a><a href="#/privacy-policy">Privacy Policy</a><a href="#/terms">Terms of Use</a></div>' +
+    '</div><div class="ft-bot"><span>&copy; ' + new Date().getFullYear() + ' ANVILARC MEDIA. All rights reserved.</span><span>Built for clarity, speed and search.</span></div></div></footer>';
+}
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+let io = null;
+
+function initReveal(){
+  const els = $$('.rv:not(.in)');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(e => e.classList.add('in'));
+    return;
+  }
+  if (!io) {
+    io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  }
+  els.forEach(e => io.observe(e));
+}
+
+function particles(){
+  const c = $('#fx');
+  if (!c) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 680) { c.style.display = 'none'; return; }
+  const x = c.getContext('2d');
+  let w = 0, h = 0, raf = 0;
+  const N = 16;
+  const ps = [];
+  function size(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+  size();
+  for (let i = 0; i < N; i++) ps.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22 });
+  function draw(){
+    x.clearRect(0, 0, w, h);
+    for (let i = 0; i < N; i++) {
+      const p = ps[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+    }
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dx = ps[i].x - ps[j].x, dy = ps[i].y - ps[j].y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 160) {
+          x.strokeStyle = 'rgba(169,185,107,' + (0.09 * (1 - d / 160)).toFixed(3) + ')';
+          x.beginPath(); x.moveTo(ps[i].x, ps[i].y); x.lineTo(ps[j].x, ps[j].y); x.stroke();
+        }
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      x.fillStyle = 'rgba(214,168,79,.30)';
+      x.beginPath(); x.arc(ps[i].x, ps[i].y, 1.1, 0, 6.283); x.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  draw();
+  addEventListener('resize', size);
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) cancelAnimationFrame(raf);
+    else { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  });
+}
+
+
+function initOrbit(){
+  const stage = $('#orbit-stage');
+  const hero = $('#home-hero');
+  const obj = $('#orbit-object');
+  if (!stage || !hero || !obj) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  let mx = 0, my = 0, sx = 0, sy = 0, raf = 0;
+  let scrollMix = 0;
+  const spot = stage.querySelector('.orbit-spot');
+  const fine = matchMedia('(pointer:fine)').matches;
+  function updateScroll(){
+    const rect = hero.getBoundingClientRect();
+    const travel = Math.max(1, hero.offsetHeight * .72);
+    scrollMix = Math.min(1, Math.max(0, -rect.top / travel));
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  if (window.__anvOrbitScroll) removeEventListener('scroll', window.__anvOrbitScroll);
+  window.__anvOrbitScroll = updateScroll;
+  addEventListener('scroll', updateScroll, {passive:true});
+  if (fine){
+    stage.addEventListener('pointermove', function(e){
+      const r = stage.getBoundingClientRect();
+      mx = ((e.clientX-r.left)/r.width-.5)*2;
+      my = ((e.clientY-r.top)/r.height-.5)*2;
+      if (spot){
+        spot.style.setProperty('--ox', ((e.clientX-r.left)/r.width*100)+'%');
+        spot.style.setProperty('--oy', ((e.clientY-r.top)/r.height*100)+'%');
+      }
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    stage.addEventListener('pointerleave', function(){mx=0;my=0;if(!raf)raf=requestAnimationFrame(frame);});
+  }
+  function frame(){
+    sx += (mx-sx)*.075; sy += (my-sy)*.075;
+    const rx = -sy*7 + scrollMix*16;
+    const ry = sx*9 + scrollMix*9;
+    const rz = scrollMix*18;
+    const scale = 1 - scrollMix*.18;
+    obj.style.transform = 'rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+scale+')';
+    const settled = Math.abs(mx-sx)<.001 && Math.abs(my-sy)<.001;
+    raf = settled ? 0 : requestAnimationFrame(frame);
+  }
+  updateScroll();
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function markNav(){
+  const p = (location.hash || '#/').replace(/^#/, '').split('?')[0] || '/';
+  $$('.nv').forEach(function(a){
+    const r = a.getAttribute('data-r');
+    a.classList.toggle('on', p === r || (r === '/services' && p.indexOf('/services') === 0));
+  });
+}
+
+function closeDrw(){ const d = $('#drw'); if (d) d.classList.remove('open'); }
+
+function router(){
+  const raw = (location.hash || '#/').replace(/^#\/?/, '');
+  const qi = raw.indexOf('?');
+  const path = qi >= 0 ? raw.slice(0, qi) : raw;
+  const seg = path.split('/').filter(Boolean);
+  let out = '';
+
+  if (!seg.length) out = Home();
+  else if (seg[0] === 'about') out = About();
+  else if (seg[0] === 'services') {
+    if (seg[1]) { const s = SV.find(function(v){ return v.slug === seg[1]; }); out = s ? ServiceDetail(s) : NotFound(); }
+    else out = Services();
+  }
+  else if (seg[0] === 'portfolio') {
+    if (seg[1]) { const p = PJ.find(function(v){ return v.slug === seg[1]; }); out = p ? ProjectDetail(p) : NotFound(); }
+    else out = Portfolio();
+  }
+  else if (seg[0] === 'case-studies') out = CaseStudies();
+  else if (seg[0] === 'industries') out = Industries();
+  else if (seg[0] === 'process') out = Process();
+  else if (seg[0] === 'insights') {
+    if (seg[1]) { const a = AR.find(function(v){ return v.slug === seg[1]; }); out = a ? Article(a) : NotFound(); }
+    else out = Insights();
+  }
+  else if (seg[0] === 'contact') out = Contact();
+  else if (seg[0] === 'consultation') out = Consultation();
+  else if (seg[0] === 'privacy-policy') out = Legal('privacy');
+  else if (seg[0] === 'terms') out = Legal('terms');
+  else out = NotFound();
+
+  $('#main').innerHTML = out;
+  closeDrw();
+  markNav();
+  initReveal();
+  wire();
+  initOrbit();
+  window.scrollTo(0, 0);
+}
+
+function wire(){
+  /* contact form - validates, then states plainly that nothing was sent */
+  const f = $('#cf');
+  if (f) {
+    const qs = new URLSearchParams((location.hash.split('?')[1]) || '');
+    const pre = qs.get('service');
+    const sel = $('#f-service');
+    if (pre && sel) sel.value = pre;
+
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      const box = $('#fmsg');
+      const name = $('#f-name').value.trim();
+      const email = $('#f-email').value.trim();
+      const msg = $('#f-msg').value.trim();
+      const svc = $('#f-service').value;
+      let err = '';
+      if (name.length < 2) err = 'Please enter your name.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = 'Please enter a valid email address.';
+      else if (!svc) err = 'Please choose a service.';
+      else if (msg.length < 10) err = 'Please describe the project in a little more detail.';
+      box.innerHTML = err
+        ? '<p class="err">' + err + '</p>'
+        : '<div class="note">Your details are valid. However this form is not connected to a database yet, so nothing has been sent or stored.</div>';
+    });
+  }
+
+  /* insights: one shared state for search + category */
+  const si = $('#iq');
+  if (si) {
+    si.value = IQ;
+    si.addEventListener('input', function(e){ IQ = e.target.value; refreshInsights(); });
+  }
+  const chips = $$('#icc .chip');
+  chips.forEach(function(b){
+    const on = b.getAttribute('data-c') === IC;
+    b.style.borderColor = on ? 'var(--gd1)' : '';
+    b.style.color = on ? 'var(--gd2)' : '';
+    b.addEventListener('click', function(){
+      IC = b.getAttribute('data-c');
+      chips.forEach(function(x){
+        const o = x === b;
+        x.style.borderColor = o ? 'var(--gd1)' : '';
+        x.style.color = o ? 'var(--gd2)' : '';
+      });
+      refreshInsights();
+    });
+  });
+  if ($('#ig')) refreshInsights();
+
+  /* portfolio sector filter */
+  const pchips = $$('#pfc .chip');
+  pchips.forEach(function(b){
+    b.addEventListener('click', function(){
+      const c = b.getAttribute('data-c');
+      pchips.forEach(function(x){
+        const o = x === b;
+        x.style.borderColor = o ? 'var(--gd1)' : '';
+        x.style.color = o ? 'var(--gd2)' : '';
+      });
+      const g = $('#pgrid');
+      if (!g) return;
+      const list = c === 'All' ? PJ : PJ.filter(function(p){ return p.sector === c; });
+      g.innerHTML = list.length ? list.map(pjCard).join('') : '<p class="mut">No projects in this sector yet.</p>';
+      initReveal();
+    });
+  });
+
+  /* copy link on articles */
+  const cb = $('#cpy');
+  if (cb) cb.addEventListener('click', function(){
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function(){ cb.textContent = 'Link copied'; }, function(){ cb.textContent = 'Copy failed'; });
+    } else cb.textContent = 'Copy failed';
+  });
+
+  /* process timeline fill */
+  const pf = $('.proc-fill');
+  if (pf && 'IntersectionObserver' in window) {
+    const o = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); o.disconnect(); } });
+    }, { threshold: 0.3 });
+    o.observe(pf);
+  } else if (pf) pf.classList.add('in');
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  $('#hdr').innerHTML = header();
+  $('#ftr').innerHTML = footer();
+  document.body.insertAdjacentHTML('beforeend', drawer());
+  $('#burger').addEventListener('click', function(){ $('#drw').classList.add('open'); });
+  $('#drwX').addEventListener('click', closeDrw);
+  $('#drw').addEventListener('click', function(e){ if (e.target.tagName === 'A') closeDrw(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrw(); });
+  addEventListener('hashchange', router);
+  particles();
+  router();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+</script>
+</body>
+</html>
